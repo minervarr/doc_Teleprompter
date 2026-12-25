@@ -1,0 +1,29 @@
+% SPDX-License-Identifier: AGPL-3.0-or-later
+\chapter{Building, Testing and Changes}\label{ch:build}
+\section{Getting the Sources}
+\begin{verbatim}
+git clone --recurse-submodules https://github.com/minervarr/Teleprompter_Vk
+\end{verbatim}
+If the clone already exists, run \texttt{git submodule update --init --recursive}. Two framework submodules are used: \texttt{libs/firstparty/framework/Vk\_Canvas\_Lb\_LAW} and \texttt{libs/firstparty/framework/vulkan\_font\_engine}.
+
+\section{Build and Test}
+The window needs the Vulkan headers, the Slang compiler (\texttt{slangc}) and the Wayland and xkbcommon development files. Without them set \texttt{TP\_BUILD\_GUI=OFF} to build the core and its tests only.
+\begin{verbatim}
+cmake -G Ninja -S . -B build -DCMAKE_BUILD_TYPE=Debug
+cmake --build build
+ctest --test-dir build --output-on-failure
+\end{verbatim}
+The tests exist only in Debug builds. The application has one test program (\texttt{teleprompter\_core\_tests}); the font engine registers seven more, of which five report \emph{skipped} unless \texttt{VFE\_TEST\_FONTS\_DIR} is set.
+
+\section{Building the Package}
+Run \texttt{makepkg -f} inside \texttt{packaging/arch}. The package is built from the local checkout, submodules included; set \texttt{TP\_SRC} to build another checkout.
+
+\section{Changes of 2026-12-19}
+\begin{itemize}
+  \item The \texttt{vk\_canvas} submodule moved from 6292ecef to 959e32f. The font engine became its own submodule at \texttt{libs/firstparty/framework/vulkan\_font\_engine}, pinned at c7e514a. A leftover untracked \texttt{first\_party/vulkan\_font\_engine} folder inside the \texttt{vk\_canvas} checkout was deleted.
+  \item CMake sets \texttt{FONT\_ENGINE\_DIR} and links \texttt{vk\_canvas\_engine}, \texttt{vk\_canvas\_text} and \texttt{vk\_canvas\_ui} instead of \texttt{vk\_canvas\_core}. The composite, tiling and coverage shaders now compile from \texttt{vk\_canvas/shaders\_src}; only \texttt{msdf\_*} and \texttt{glyph\_*} come from the font engine.
+  \item The font loader wraps the host's asset reader with \texttt{VfeAssets}. \texttt{initMsdf} became \texttt{vce::uploadTextAtlas} with a non-const font, so \texttt{draw()} bakes missing sizes itself; the host bake loop was deleted. The deprecated \texttt{Canvas} font argument was removed.
+  \item The 16~ms always-on timer was replaced by the render-on-demand loop described in Chapter~2.
+  \item Recordings fall back to \texttt{\textasciitilde/Videos/teleprompter} when the program folder is read-only.
+  \item The Arch package recipe and this manual were added. Android is not applicable.
+\end{itemize}

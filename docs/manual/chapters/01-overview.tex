@@ -1,0 +1,10 @@
+% SPDX-License-Identifier: AGPL-3.0-or-later
+\chapter{Overview and Installation}
+\section{What It Is}
+Teleprompter shows a script whose words carry times, such as \texttt{[1.5] hello}. The text scrolls so that the word being spoken sits on a reading line, and a word's colour follows the karaoke fill. The sum of the word and comment times is the only total; there is no separate duration setting. Recording is done by a separate \texttt{ffmpeg} process that reads the camera device directly, so the screen is never composited into the video.
+
+\section{Installing the Package}
+Build the package once with \texttt{makepkg -f} inside \texttt{packaging/arch} (Chapter~\ref{ch:build}) and install the resulting \texttt{.pkg.tar.zst} with the system package manager. Open \emph{Teleprompter} from the application menu; nothing else needs to be set up. The package depends on the Vulkan loader, Wayland, xkbcommon and ffmpeg, which the package manager installs.
+
+\section{Using It}
+Open a script from the library, press Space to start and pause, and R to record. Press the question mark key for the key map. Recordings are stored next to the program in a development tree and in \texttt{\textasciitilde/Videos/teleprompter} when installed from the package.

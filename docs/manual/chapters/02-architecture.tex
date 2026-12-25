@@ -1,0 +1,17 @@
+% SPDX-License-Identifier: AGPL-3.0-or-later
+\chapter{Architecture}
+\section{Parts}
+The \texttt{core} library parses scripts, builds the timeline, stores recents and settings, and runs the recorder; it includes no Vulkan or Wayland header. The \texttt{gui} program owns the window (through \texttt{app\_shell}), the renderer, the text painter and the script layout. The framework \parencite{vkcanvas2026} supplies the canvas, the text atlas pass and the Wayland window; the font engine \parencite{vfe2026} supplies font loading and glyph baking.
+
+\section{Choice of Text Path}
+The framework offers three text paths: Sharp (one bake per pixel size, the default for live interface text), MTSDF (for text that rotates, zooms or sits on a 3D surface) and Exact (offline export only). Teleprompter uses Sharp, through a \texttt{RasterFont}. The reason is that the script moves only vertically, by whole-pixel translation, and never rotates or changes size while it scrolls. Translation does not blur a per-size coverage bake, so the text keeps the exact hinting and kerning of the font at the size it is read, which matters most for a person reading aloud. MTSDF would trade that crispness for a scaling ability the program does not use, and would add distance-field softness at small sizes. A size change (the \texttt{C} key, a window resize) is a relayout followed by one new bake, not an animation. Karaoke colours are per character, so the painter emits glyph quads itself in the vertex format of the atlas pass.
+
+\section{Drawing on Demand}
+A teleprompter animates, but only while the script plays. The loop therefore follows the render-on-demand rule of the framework:
+\begin{itemize}
+  \item While the script is paused or the library is shown, no frame is drawn and the process sleeps in \texttt{Host::pump()}. It wakes for input, window events or a host frame request.
+  \item While the script plays, each drawn frame requests the next one (\texttt{FrameScheduler::endFrame}). The swapchain presents with FIFO, so the display's vsync paces the scroll; there is no timer and no sleep.
+  \item A small 100~ms timer exists only while a status message is waiting to expire or a recording is running (recorder polling and the blinking record dot). It stops when neither holds.
+  \item When \texttt{draw()} bakes a missing glyph, \texttt{takeTextAtlasBaked()} schedules exactly one more frame.
+\end{itemize}
+Before this change a 16~ms timer ran for the whole life of the program and woke it sixty times a second even when paused.
