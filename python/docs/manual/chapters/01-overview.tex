@@ -1,0 +1,23 @@
+% SPDX-License-Identifier: AGPL-3.0-or-later
+\chapter{What Teleprompter Is}
+
+Teleprompter is a small program for people who record themselves speaking. It shows the words of a script on the
+screen, scrolling at the pace the author chose, while the computer records the presenter with the webcam and the
+microphone. The script appears on the screen only. The video contains the presenter alone, with sound.
+
+\section{Key Ideas}
+\begin{itemize}
+  \item \textbf{The script is a score.} The author writes how many seconds each displayed word and each comment
+    takes, and may give each word a mood. The program adds the numbers and shows that total. There is no target
+    duration to set, and a script with missing timing is refused.
+  \item \textbf{The recording is clean.} Recording runs in a separate ffmpeg \parencite{ffmpeg} process that reads the
+    camera directly. The text on screen is never part of the video.
+  \item \textbf{The camera is off when idle.} There is no camera preview, so the webcam light is off until a take
+    starts.
+  \item \textbf{One file.} The whole application is \texttt{teleprompter.py}. It needs only Python, GTK~4 with
+    PyGObject, and ffmpeg.
+\end{itemize}
+
+\section{Target Machine}
+The program is built for a single user on an Arch Linux laptop with a Wayland session, a 1920 by 1200 display and
+an integrated camera. It also works on other Linux systems that have the same requirements.

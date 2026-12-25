@@ -1,0 +1,27 @@
+% SPDX-License-Identifier: AGPL-3.0-or-later
+\chapter{Building and Testing}\label{chap:develop}
+
+\section{Running From Source}
+There is no build step. Run \texttt{python3 teleprompter.py}. The program needs Python~3, PyGObject with GTK~4 and
+ffmpeg.
+
+\section{Single-File Archive}
+The command \texttt{python3 tools/build\_pyz.py} writes \texttt{teleprompter.pyz}, which contains the program and the
+built-in demonstration score. The options \texttt{--force} rebuilds even when nothing changed, and \texttt{--run}
+builds and then starts it. The archive keeps the user's own scripts and recordings beside itself.
+
+\section{Tests}
+The tests use the standard \texttt{unittest} module and need no display or camera. Run them with
+\begin{quote}
+\texttt{python3 -m unittest discover -s tests}
+\end{quote}
+On 2026-12-19 all 73 tests passed.
+
+\section{Arch Package}
+The folder \texttt{packaging/arch} holds a \texttt{PKGBUILD}. Run \texttt{makepkg -f} in that folder to build
+\texttt{teleprompter-1.0.0-1-any.pkg.tar.zst} from the local source tree. The package installs the archive in
+\texttt{/usr/lib/teleprompter}, a launcher \texttt{teleprompter} in \texttt{/usr/bin}, and a menu entry. The
+launcher copies the archive into the user's data folder, so recordings are written where the user can write.
+
+\section{Rules for Contributors}
+Read \texttt{AGENTS.md}. Keep the application in one file, add no dependencies, and write documentation in LaTeX.

@@ -1,0 +1,29 @@
+% SPDX-License-Identifier: AGPL-3.0-or-later
+\chapter{Architecture}
+
+All application code is in the single file \texttt{teleprompter.py} (about 2,900 lines). The built-in demonstration
+score is the data file \texttt{samples/test-script.txt}.
+
+\section{Parts of the File}
+\begin{description}
+  \item[Colour and time helpers] Small pure functions such as \texttt{mix\_hex}, \texttt{word\_fill} and
+    \texttt{format\_time}.
+  \item[Recent-script cache] \texttt{load\_recents}, \texttt{save\_recents} and \texttt{remember\_recent}. The cache is
+    \texttt{recents.json} in the XDG state folder. It is best effort, and losing it never blocks a script.
+  \item[Score parser] \texttt{paragraph\_plan} turns script text into paragraphs of timed tokens. It raises
+    \texttt{ScriptTimingError}, which names the source line, when timing is missing or zero.
+  \item[Timeline] The \texttt{Timeline} class maps the clock to the current word, line and section.
+  \item[Recorder] \texttt{build\_ffmpeg\_cmd} builds the ffmpeg command, and the \texttt{Recorder} class owns the
+    subprocess. Starting and stopping never block the interface.
+  \item[Interface] \texttt{LibraryPage} is the script library, \texttt{PrompterWindow} is the prompter, and
+    \texttt{TeleprompterApp} is the GTK application.
+\end{description}
+
+\section{Recording}
+Recording runs ffmpeg as a subprocess that reads the v4l2 camera as MJPEG and the audio from PulseAudio or
+PipeWire. It encodes H.264 with the \texttt{veryfast} preset at CRF 23, and AAC audio at 160 kbit/s, and writes an MP4
+file with the index at the front. No in-process encoder is used.
+
+\section{Hard Rules}
+Only the Python standard library, PyGObject and the system ffmpeg are allowed; there are no pip or npm packages.
+The script text must never reach the recording, and there is no camera preview in the interface.

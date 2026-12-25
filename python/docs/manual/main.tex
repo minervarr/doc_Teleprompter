@@ -1,0 +1,28 @@
+% SPDX-License-Identifier: AGPL-3.0-or-later
+\DocumentMetadata{lang=en, pdfstandard=ua-2, tagging=on}
+\documentclass[mode=long,lang=en]{apa7x}
+\addbibresource{refs.bib}
+
+\title{Teleprompter Manual}
+\author{The Teleprompter Project}
+\affiliation{Teleprompter, a fullscreen scrolling-script reader for Linux}
+\documenttype{User and Developer Manual}
+\duedate{2026-12-19}
+
+\begin{document}
+\maketitle
+\begin{abstract}
+Teleprompter is a single-file Linux application written in Python with GTK~4. It shows a script scrolling fullscreen while it records the presenter with the webcam and the microphone through ffmpeg. The recording is clean: the script is never part of the video. The script is a timed score in which the author gives the duration, and optionally the mood, of every word. This manual explains what the program is, how an ordinary user installs and uses it, how the code is organized, the command-line and script-format reference, and how to build and test it.
+\end{abstract}
+\tableofcontents
+\listoftables
+
+\include{chapters/01-overview}
+\include{chapters/02-use}
+\include{chapters/03-architecture}
+\include{chapters/04-reference}
+\include{chapters/05-develop}
+\include{chapters/06-changelog}
+
+\printreferences
+\end{document}

@@ -1,0 +1,47 @@
+% SPDX-License-Identifier: AGPL-3.0-or-later
+\chapter{Reference}
+
+\section{Command Line}
+The command is \texttt{teleprompter [options] [script]}. Table~\ref{tab:cli} lists the options.
+
+\begin{apatable}{Command-Line Options}{tab:cli}
+  \begin{tabular}{@{}lL{3.6in}@{}}\toprule \stubhead{Option} & Meaning \\ \midrule
+    \texttt{script} & Script to open directly; omit it to show the library \\
+    \texttt{--line PCT} & Reading line height as a percentage from the top \\
+    \texttt{--device DEV} & Camera device, default \texttt{/dev/video0} \\
+    \texttt{--audio SRC} & PulseAudio or PipeWire source, default \texttt{default} \\
+    \texttt{--size WxH} & Capture size with even numbers, default 1280x720 \\
+    \texttt{--fps N} & Capture frame rate, default 30 \\
+    \texttt{--windowed} & Keep the prompter in a window \\
+    \texttt{--print-timing} & Print the summed timing of the script and exit \\
+    \texttt{--words} & With \texttt{--print-timing}, list every timed word \\
+    \texttt{--check} & Test the camera and microphone, then exit \\ \bottomrule
+  \end{tabular}
+\end{apatable}
+The exit code of \texttt{--print-timing} and \texttt{--check} is non-zero when the script timing is incomplete or a
+device fails.
+
+\section{Script Format}
+A script is a UTF-8 text file whose paragraphs are separated by blank lines. Every displayed word and every comment
+needs a positive prefix \texttt{[seconds]}. Table~\ref{tab:syntax} lists the syntax.
+
+\begin{apatable}{Script Syntax}{tab:syntax}
+  \begin{tabular}{@{}lL{3.6in}@{}}\toprule \stubhead{Syntax} & Meaning \\ \midrule
+    \texttt{[0.45]word} & The word takes 0.45 seconds \\
+    \texttt{\{warm\}[0.45]word} & The word has the warm mood and takes 0.45 seconds \\
+    \texttt{\{warm: Opening\}} & Mood from here on, naming a theme \\
+    \texttt{\{\#ffcc00\}} & Custom colour \\
+    \texttt{[1.0] [smile]} & A comment that takes 1.0 second \\
+    \texttt{[2.0]} & A silent beat of 2 seconds \\ \bottomrule
+  \end{tabular}
+\end{apatable}
+The mood and the theme persist until the next tag. A paragraph with only mood tags is a header and shows nothing. The
+prefixes are removed before display, and the total is the sum of all of them. Old \texttt{[mm:ss]} anchors are
+rejected. The file \texttt{skills.md} is the full authoring guide.
+
+\section{Files and Folders}
+\begin{description}
+  \item[\texttt{recordings/}] MP4 takes, beside the application.
+  \item[\texttt{script.txt}] The default script, beside the application.
+  \item[\texttt{\~{}/.local/state/teleprompter/recents.json}] The recent-script cache; delete it to start empty.
+\end{description}

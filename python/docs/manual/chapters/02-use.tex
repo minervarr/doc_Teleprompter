@@ -1,0 +1,48 @@
+% SPDX-License-Identifier: AGPL-3.0-or-later
+\chapter{Installing and Using Teleprompter}
+
+\section{Installing}
+On Arch Linux, install the package \texttt{teleprompter-1.0.0-1-any.pkg.tar.zst} by opening it with your
+software installer, or by double-clicking it in the file manager. Everything it needs (Python, GTK~4, PyGObject
+and ffmpeg) is installed with it. Afterwards the entry Teleprompter appears in the application menu. Your scripts
+and recordings are kept in the folder \texttt{\~{}/.local/share/teleprompter}.
+
+Without the package, run \texttt{python3 teleprompter.py} from the source folder, or build the single-file archive
+described in Chapter~\ref{chap:develop}.
+
+\section{Opening a Script}
+Starting the program with no script opens the script library. It lists the scripts you opened before, newest
+first, with their read time. A script whose timing is incomplete shows the words ``needs timing''. Choose
+\emph{Open script} to pick a file, or choose \emph{Test script} for a built-in demonstration. Picking a valid
+script switches to the fullscreen prompter.
+
+\section{Reading and Recording}
+Press \textbf{Space} to start the scroll and \textbf{R} to start or stop a recording. While recording, a red frame
+surrounds the screen and the record button is red, so a live take is unmistakable. Press \textbf{Ctrl+Q} to quit;
+a running recording is finished properly first. Recordings are saved as MP4 files named by date and time in the
+\texttt{recordings} folder.
+
+\section{Keys}
+Press \textbf{?} or \textbf{F1} at any time to see the key map on screen. Table~\ref{tab:keys} lists the main keys.
+
+\begin{apatable}{Main Keys of the Prompter}{tab:keys}
+  \begin{tabular}{@{}lL{4in}@{}}\toprule \stubhead{Key} & Action \\ \midrule
+    Space & Start or pause scrolling \\
+    R & Start or stop recording \\
+    Ctrl+R & Return to the script library \\
+    Ctrl+O & Open another script \\
+    F, F11 & Toggle fullscreen \\
+    Up, Down & Move the reading line by 2 percent \\
+    C & Cycle the reading line through 15, 25, 35 and 50 percent \\
+    Home, End & Jump to the top or the bottom \\
+    F5, L & Reload the script file \\
+    H & Show or hide the toolbar \\
+    K & Toggle word-by-word fill \\
+    M & Toggle mood colours \\
+    Ctrl+Q & Quit \\ \bottomrule
+  \end{tabular}
+\end{apatable}
+
+\section{Testing the Camera and Microphone}
+Before an important take, run the program with the option \texttt{--check}. It opens the camera and the microphone
+for one second each and tells you whether they work, so a busy camera or a dead microphone shows up before the take.
