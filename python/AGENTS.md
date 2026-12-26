@@ -1,15 +1,15 @@
-# doc-teleprompter-python: documentation repository (split layout)
+# doc_TeleprompterPython: documentation repository (split layout)
 
 The original single repository (teleprompter, Python/GTK4) was split into three independent sibling repositories
 without history. Old path -> new location:
 
-- teleprompter.py, samples/, tools/build_pyz.py, packaging/arch/PKGBUILD -> src-teleprompter-python/ (same relative paths)
-- README.md, skills.md, docs/ (ROADMAP, requirements, LaTeX manual), AGENTS.md -> doc-teleprompter-python/ (this repo, same relative paths)
-- tests/test_teleprompter.py -> test-teleprompter-python/tests/ ; script.txt (legacy untimed example) -> test-teleprompter-python/data/script.txt
+- teleprompter.py, samples/, tools/build_pyz.py, packaging/arch/PKGBUILD -> src_TeleprompterPython/ (same relative paths)
+- README.md, skills.md, docs/ (ROADMAP, requirements, LaTeX manual), AGENTS.md -> doc_TeleprompterPython/ (this repo, same relative paths)
+- tests/test_teleprompter.py -> test_TeleprompterPython/tests/ ; script.txt (legacy untimed example) -> test_TeleprompterPython/data/script.txt
 - git_wrapper (binary) is not distributed.
 Commands in the text below that say `python3 -m unittest discover -s tests`, `tools/build_pyz.py` or `python3 teleprompter.py`
-refer to the original single-tree layout: run the tests from test-teleprompter-python (cmake -S test-teleprompter-python -B build && ctest --test-dir build)
-and the program from src-teleprompter-python.
+refer to the original single-tree layout: run the tests from test_TeleprompterPython (cmake -S test_TeleprompterPython -B build && ctest --test-dir build)
+and the program from src_TeleprompterPython.
 
 ---
 

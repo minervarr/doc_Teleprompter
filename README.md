@@ -2,14 +2,14 @@
      repositorio original Teleprompter_Vk; ahora estan repartidas asi:
        core/ gui/ assets/ samples/ CMakeLists.txt manifest.json LICENSE packaging/
        scripts/{build.sh,run.sh,build_pyz.py,src/}  prototype/{teleprompter.py,tools/,samples/}
-                                                          -> src-teleprompter/
+                                                          -> src_Teleprompter/
        tests/ cmake/TestHelpers.cmake scripts/{verify.sh,test_builder.sh,tests/}
-       prototype/{tests/,script.txt}                      -> test-teleprompter/  (CMakeLists raiz: construye todo y corre ctest)
+       prototype/{tests/,script.txt}                      -> test_Teleprompter/  (CMakeLists raiz: construye todo y corre ctest)
        README.md AGENTS.md docs/ assets/fonts/README.md prototype/{README.md,skills.md,docs/}
-                                                          -> doc-teleprompter/ (mismas rutas relativas)
+                                                          -> doc_Teleprompter/ (mismas rutas relativas)
      Los motores (antes ../Vk_Canvas_Lb_LAW, ../vulkan_font_engine, ../vk_compute) son ahora hermanos
-     ../src-vulkan-canvas-engine, ../src-vulkan-font-engine, ../src-vulkan-compute-engine de src-teleprompter.
-     Compilar y probar: cmake -S test-teleprompter -B build -G Ninja -DCMAKE_BUILD_TYPE=Debug -->
+     ../src_VkCanvasLbLaw, ../src_VulkanFontEngine, ../src_VkCompute de src_Teleprompter.
+     Compilar y probar: cmake -S test_Teleprompter -B build -G Ninja -DCMAKE_BUILD_TYPE=Debug -->
 
 # Teleprompter_Vk
 
