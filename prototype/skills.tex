@@ -1,0 +1,437 @@
+% Options for packages loaded elsewhere
+\PassOptionsToPackage{unicode}{hyperref}
+\PassOptionsToPackage{hyphens}{url}
+\documentclass[
+]{article}
+\usepackage{xcolor}
+\usepackage{amsmath,amssymb}
+\setcounter{secnumdepth}{-\maxdimen} % remove section numbering
+\usepackage{iftex}
+\ifPDFTeX
+  \usepackage[T1]{fontenc}
+  \usepackage[utf8]{inputenc}
+  \usepackage{textcomp} % provide euro and other symbols
+\else % if luatex or xetex
+  \usepackage{unicode-math} % this also loads fontspec
+  \defaultfontfeatures{Scale=MatchLowercase}
+  \defaultfontfeatures[\rmfamily]{Ligatures=TeX,Scale=1}
+\fi
+\usepackage{lmodern}
+\ifPDFTeX\else
+  % xetex/luatex font selection
+\fi
+% Use upquote if available, for straight quotes in verbatim environments
+\IfFileExists{upquote.sty}{\usepackage{upquote}}{}
+\IfFileExists{microtype.sty}{% use microtype if available
+  \usepackage[]{microtype}
+  \UseMicrotypeSet[protrusion]{basicmath} % disable protrusion for tt fonts
+}{}
+\makeatletter
+\@ifundefined{KOMAClassName}{% if non-KOMA class
+  \IfFileExists{parskip.sty}{%
+    \usepackage{parskip}
+  }{% else
+    \setlength{\parindent}{0pt}
+    \setlength{\parskip}{6pt plus 2pt minus 1pt}}
+}{% if KOMA class
+  \KOMAoptions{parskip=half}}
+\makeatother
+\usepackage{color}
+\usepackage{fancyvrb}
+\newcommand{\VerbBar}{|}
+\newcommand{\VERB}{\Verb[commandchars=\\\{\}]}
+\DefineVerbatimEnvironment{Highlighting}{Verbatim}{commandchars=\\\{\}}
+% Add ',fontsize=\small' for more characters per line
+\newenvironment{Shaded}{}{}
+\newcommand{\AlertTok}[1]{\textcolor[rgb]{1.00,0.00,0.00}{\textbf{#1}}}
+\newcommand{\AnnotationTok}[1]{\textcolor[rgb]{0.38,0.63,0.69}{\textbf{\textit{#1}}}}
+\newcommand{\AttributeTok}[1]{\textcolor[rgb]{0.49,0.56,0.16}{#1}}
+\newcommand{\BaseNTok}[1]{\textcolor[rgb]{0.25,0.63,0.44}{#1}}
+\newcommand{\BuiltInTok}[1]{\textcolor[rgb]{0.00,0.50,0.00}{#1}}
+\newcommand{\CharTok}[1]{\textcolor[rgb]{0.25,0.44,0.63}{#1}}
+\newcommand{\CommentTok}[1]{\textcolor[rgb]{0.38,0.63,0.69}{\textit{#1}}}
+\newcommand{\CommentVarTok}[1]{\textcolor[rgb]{0.38,0.63,0.69}{\textbf{\textit{#1}}}}
+\newcommand{\ConstantTok}[1]{\textcolor[rgb]{0.53,0.00,0.00}{#1}}
+\newcommand{\ControlFlowTok}[1]{\textcolor[rgb]{0.00,0.44,0.13}{\textbf{#1}}}
+\newcommand{\DataTypeTok}[1]{\textcolor[rgb]{0.56,0.13,0.00}{#1}}
+\newcommand{\DecValTok}[1]{\textcolor[rgb]{0.25,0.63,0.44}{#1}}
+\newcommand{\DocumentationTok}[1]{\textcolor[rgb]{0.73,0.13,0.13}{\textit{#1}}}
+\newcommand{\ErrorTok}[1]{\textcolor[rgb]{1.00,0.00,0.00}{\textbf{#1}}}
+\newcommand{\ExtensionTok}[1]{#1}
+\newcommand{\FloatTok}[1]{\textcolor[rgb]{0.25,0.63,0.44}{#1}}
+\newcommand{\FunctionTok}[1]{\textcolor[rgb]{0.02,0.16,0.49}{#1}}
+\newcommand{\ImportTok}[1]{\textcolor[rgb]{0.00,0.50,0.00}{\textbf{#1}}}
+\newcommand{\InformationTok}[1]{\textcolor[rgb]{0.38,0.63,0.69}{\textbf{\textit{#1}}}}
+\newcommand{\KeywordTok}[1]{\textcolor[rgb]{0.00,0.44,0.13}{\textbf{#1}}}
+\newcommand{\NormalTok}[1]{#1}
+\newcommand{\OperatorTok}[1]{\textcolor[rgb]{0.40,0.40,0.40}{#1}}
+\newcommand{\OtherTok}[1]{\textcolor[rgb]{0.00,0.44,0.13}{#1}}
+\newcommand{\PreprocessorTok}[1]{\textcolor[rgb]{0.74,0.48,0.00}{#1}}
+\newcommand{\RegionMarkerTok}[1]{#1}
+\newcommand{\SpecialCharTok}[1]{\textcolor[rgb]{0.25,0.44,0.63}{#1}}
+\newcommand{\SpecialStringTok}[1]{\textcolor[rgb]{0.73,0.40,0.53}{#1}}
+\newcommand{\StringTok}[1]{\textcolor[rgb]{0.25,0.44,0.63}{#1}}
+\newcommand{\VariableTok}[1]{\textcolor[rgb]{0.10,0.09,0.49}{#1}}
+\newcommand{\VerbatimStringTok}[1]{\textcolor[rgb]{0.25,0.44,0.63}{#1}}
+\newcommand{\WarningTok}[1]{\textcolor[rgb]{0.38,0.63,0.69}{\textbf{\textit{#1}}}}
+\usepackage{longtable,booktabs,array}
+\usepackage{caption}
+\captionsetup[table]{skip=6pt}
+\newcounter{none} % for unnumbered tables
+\usepackage{calc} % for calculating minipage widths
+% Correct order of tables after \paragraph or \subparagraph
+\usepackage{etoolbox}
+\makeatletter
+\patchcmd\longtable{\par}{\if@noskipsec\mbox{}\fi\par}{}{}
+\makeatother
+% Allow footnotes in longtable head/foot
+\IfFileExists{footnotehyper.sty}{\usepackage{footnotehyper}}{\usepackage{footnote}}
+\makesavenoteenv{longtable}
+\setlength{\emergencystretch}{3em} % prevent overfull lines
+\providecommand{\tightlist}{%
+  \setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
+\usepackage{bookmark}
+\IfFileExists{xurl.sty}{\usepackage{xurl}}{} % add URL line breaks if available
+\urlstyle{same}
+% fallback for those not using the hyperref driver hyperxmp:
+\makeatletter
+\@ifundefined{xmpquote}{\newcommand{\xmpquote}[1]{#1}}{}
+\makeatother
+\hypersetup{
+  hidelinks,
+  pdfcreator={LaTeX via pandoc}}
+
+\author{}
+\date{}
+
+\begin{document}
+
+\section{Writing a teleprompter score}\label{writing-a-teleprompter-score}
+
+This is the authoring contract for this repository\textquotesingle s teleprompter
+(\texttt{teleprompter.py} + \texttt{samples/test-script.txt}). The script is a \textbf{score}, not a
+plain text file with a target duration.
+
+\textbf{Every displayed token must have an explicit positive \texttt{{[}seconds{]}} prefix.}
+That includes spoken words and every comment or stage direction. There is no
+estimated fallback, and the app refuses to open a score with incomplete timing.
+The total is exactly the sum of the prefixes.
+
+The bundled \texttt{samples/test-script.txt} is a fully timed example. The checked-in
+\texttt{script.txt} is legacy untimed text and is refused until every token is timed.
+
+\subsection{The file format}\label{the-file-format}
+
+Plain text, UTF-8, paragraphs separated by \textbf{blank lines}. A single newline
+inside a paragraph is just wrapping whitespace.
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{\{warm: Opening\}[0.45]Good [0.30]morning, [0.55]everyone!}
+
+\NormalTok{[0.35]This [0.30]is [0.30]the [0.40]second [0.30]thought.}
+\end{Highlighting}
+\end{Shaded}
+
+The presenter sees \texttt{Good\ morning,\ everyone!} and the app sums
+0.45 + 0.30 + 0.55 = \textbf{1.30 seconds} for the first paragraph.
+
+\subsection{Words}\label{words}
+
+Put the duration immediately before the word it belongs to:
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{[0.35]Every [0.25]word [0.30]gets [0.40]its [0.25]own [0.35]time.}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{itemize}
+\tightlist
+\item
+  A token is a whitespace-separated word, punctuation included.
+  \texttt{{[}0.30{]}morning,} times the whole token, comma and all.
+\item
+  Seconds may be decimals: \texttt{{[}0.45{]}}, \texttt{{[}1.2{]}}, \texttt{{[}0.05{]}}.
+\item
+  A held sound can carry a long time: \texttt{{[}1.6{]}Ahhhhhhhhh!}.
+\item
+  Repeated words are independent: \texttt{{[}0.2{]}no\ {[}0.4{]}no\ {[}0.8{]}no!}.
+\item
+  Every word must be positive. \texttt{{[}0{]}word} is rejected. A word with no prefix is
+  rejected with its source line number.
+\item
+  A duration prefix left alone at the end of a paragraph is a \textbf{silent beat}
+  (\texttt{{[}2.0{]}}) and displays nothing.
+\end{itemize}
+
+\subsection{Moods and themes}\label{moods-and-themes}
+
+\texttt{\{mood\}} before a word tints it from there on. \texttt{\{mood:\ Theme\}} also starts a
+named theme. Tags persist across words and paragraphs until the next tag.
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{\{somber\}[0.40]But [0.30]here [0.50]is [0.25]the [0.45]thing.}
+\NormalTok{\{warm: Opening\}[0.35]Thank [0.30]you.}
+\end{Highlighting}
+\end{Shaded}
+
+{\def\LTcaptype{none} % do not increment counter
+\begin{longtable}[]{@{}lll@{}}
+\toprule\noalign{}
+Tag & Reads as & Tint \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+\texttt{\{somber\}} & heavy, restrained & slate blue \\
+\texttt{\{quiet\}} & low, reflective & cool grey \\
+\texttt{\{plain\}} & neutral (default) & white \\
+\texttt{\{warm\}} & friendly, animated & ivory \\
+\texttt{\{bright\}} & playful, energetic & pale gold \\
+\end{longtable}
+}
+
+\texttt{\{\#rrggbb\}} gives an exact colour. A paragraph containing only tags is a
+\textbf{header}: it changes the mood/theme for the next paragraph and displays
+nothing. A header does not need a timer because it has no visible content.
+
+Moods describe delivery. On screen, unread \textbf{spoken} words are neutral grey;
+the active word fills from grey to its mood colour over exactly its duration;
+finished words stay in their mood colour. \texttt{M} turns the mood colour off for
+spoken words (the fill then goes to white) and \texttt{K} turns the word-by-word
+karaoke off (spoken text is shown at full brightness).
+
+\subsection{Comments and stage directions}\label{comments-and-stage-directions}
+
+A bracket is a comment. Comments are \textbf{not spoken}, and they are deliberately
+not styled like lyrics: they are amber and italic, with a quiet chip behind an
+inline comment or a smaller monospace callout with an amber left rule when they
+are their own paragraph. A comment brightens evenly across its authored beat
+rather than filling word by word. \texttt{M} does not change comment colour.
+
+Comments are visible, so they must have their own positive duration and their
+time counts toward the read:
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{[1.0] [smile and let the room settle]}
+
+\NormalTok{[1.5] [look at the camera and breathe]}
+\end{Highlighting}
+\end{Shaded}
+
+An inline comment works the same way:
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{[0.2]Hi [0.3][smile] [0.3]there.}
+\end{Highlighting}
+\end{Shaded}
+
+There are no free comments. \texttt{{[}smile{]}} without a number is a timing error. If a
+comment is only an author note and should never appear on screen, leave it out
+of the score instead of giving it zero time.
+
+A comment on its own paragraph is also a \textbf{section}. While it is active, a
+top-centre timer shows its title, \texttt{0:32\ left\ of\ 0:45}, and a progress bar. This
+makes waits such as \texttt{{[}45.00{]}\ {[}Slide\ 1\ is\ up…{]}} easy to monitor without watching
+the whole-script countdown. Silent beats are sections too; inline comments are
+not.
+
+\texttt{{[}2.0{]}} alone is a \textbf{silent beat}: two seconds pass, nothing is displayed.
+
+\subsection{Markup}\label{markup}
+
+\texttt{**bold**} and \texttt{*italic*} are rendered as styled text. Everything else is shown
+literally. Do not use headings (\texttt{\#}), bullets, tables or code fences: they will
+be displayed as spoken text.
+
+\subsection{How the total works}\label{how-the-total-works}
+
+There is no duration setting and no rescaling:
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{total = Σ every [seconds] prefix}
+\end{Highlighting}
+\end{Shaded}
+
+The badge shows that sum and the countdown counts down from it. Timing is applied
+at word boundaries. Several words can share one visual line; the line holds its
+position for the sum of those words. A comment gets exactly the time written
+before it; its amber brightness ramp and its place on screen last exactly that
+long.
+
+To audit a score:
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\ExtensionTok{python3}\NormalTok{ teleprompter.py }\AttributeTok{{-}{-}print{-}timing}\NormalTok{ my{-}talk.txt}
+\ExtensionTok{python3}\NormalTok{ teleprompter.py }\AttributeTok{{-}{-}print{-}timing} \AttributeTok{{-}{-}words}\NormalTok{ my{-}talk.txt}
+\end{Highlighting}
+\end{Shaded}
+
+\texttt{-\/-print-timing} exits non-zero and lists the source line for every missing,
+zero or legacy timing. The live window refuses to open an invalid score.
+
+\subsection{Budgeting a target duration}\label{budgeting-a-target-duration}
+
+Because the app only sums, you own the arithmetic:
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\tightlist
+\item
+  Draft the script naturally, one paragraph per thought. Put stage directions
+  on their own paragraphs.
+\item
+  Assign a \textbf{relative weight} to every word and every comment:
+  roughly \texttt{0.25} for a short unstressed word, \texttt{0.35} for a normal word,
+  \texttt{0.5–0.7} for a long or emphasised word, plus \texttt{0.2} for a comma and \texttt{0.5}
+  for a full stop.
+\item
+  Decide which comments must hold the screen. Give each one a real positive
+  duration; it will be part of the total.
+\item
+  Sum the weights. To hit a target, multiply every weight by
+  \texttt{target\_seconds\ /\ weight\_sum}, then round to two decimals.
+\item
+  Add timed silent beats for deliberate pauses (\texttt{{[}1.5{]}} alone).
+\item
+  Verify with \texttt{-\/-print-timing} and fix every error before recording.
+\end{enumerate}
+
+For reference, calm English is about \textbf{2.4--2.8 spoken words per second} when
+pauses are included. Comments and silent beats are extra screen time.
+
+\subsection{The score-writing prompt}\label{the-score-writing-prompt}
+
+Copy this, fill the braces, and hand it to any model:
+
+\begin{quote}
+Write a strict timed teleprompter score for a spoken presentation.
+
+\textbf{Target:} the script should total about \textbf{\{DURATION\} seconds}. The app does
+not fit or rescale: it sums the per-word and per-comment times you write, so
+your numbers are the duration.
+
+\textbf{Format (mandatory):}
+
+\begin{itemize}
+\tightlist
+\item
+  Plain text, paragraphs separated by blank lines.
+\item
+  Every displayed word must be preceded by a positive \texttt{{[}seconds{]}} prefix,
+  e.g. \texttt{{[}0.35{]}This\ {[}0.25{]}is\ {[}0.30{]}the\ {[}0.45{]}opening.}
+\item
+  Every comment/stage direction must also be preceded by a positive
+  \texttt{{[}seconds{]}} prefix, e.g. \texttt{{[}1.0{]}\ {[}look\ at\ the\ camera{]}}. No comment may be
+  untimed or zero-length.
+\item
+  Punctuation stays attached to its word: \texttt{{[}0.40{]}today,}
+\item
+  Use \texttt{\{warm\}}, \texttt{\{somber\}}, \texttt{\{quiet\}}, \texttt{\{plain\}} or \texttt{\{bright\}} before a word
+  when the feeling changes. \texttt{\{mood:\ Theme\}} names a theme. Tags persist.
+\item
+  A silent beat is \texttt{{[}2.0{]}} alone. It displays nothing.
+\item
+  No headings, no bullets, no tables, no code fences. \texttt{**bold**} and
+  \texttt{*italic*} are allowed for emphasis.
+\item
+  Do not use \texttt{{[}mm:ss{]}} anchors; they are rejected.
+\end{itemize}
+
+\textbf{Timing:}
+
+\begin{itemize}
+\tightlist
+\item
+  Default pace: 0.35 s for a normal word, 0.25 for a short unstressed word,
+  0.5--0.7 for a long or emphasised word. Add about 0.2 s to a word ending in a
+  comma and 0.4--0.6 to a word ending a sentence.
+\item
+  Comments are visible stage directions and count. Give each one the time it
+  should remain on screen (usually 0.8--2.0 s).
+\item
+  Sum every prefix, including comments and silent beats, and scale them so the
+  total is within 3 \% of \{DURATION\} seconds. State the final total in your
+  answer.
+\end{itemize}
+
+\textbf{Content:}
+
+\begin{itemize}
+\tightlist
+\item
+  Topic: \{TOPIC\}
+\item
+  Audience: \{AUDIENCE\}
+\item
+  Tone: \{TONE\}
+\item
+  Shape: a hook, 2--3 concrete points or examples, and a closing line that lands.
+\item
+  Write for the ear: concrete nouns, active verbs, no filler, no clichés.
+\end{itemize}
+
+Before finishing, re-add the numbers in a second pass and check that every
+visible token has a positive timer.
+\end{quote}
+
+\subsection{A complete example}\label{a-complete-example}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{\{warm: Welcome\}[0.45]Welcome [0.35]to [0.30]your [0.35]teleprompter.}
+
+\NormalTok{[0.35]This [0.30]built{-}in [0.40]test [0.30]script [0.35]shows [0.30]how [0.25]the [0.30]score [0.40]works.}
+\NormalTok{[0.30]Open [0.30]one [0.25]of [0.25]your [0.30]own [0.35]scripts [0.30]from [0.25]the [0.30]library.}
+
+\NormalTok{[1.0] [smile — a comment is shown and timed like everything else.]}
+
+\NormalTok{[1.5] [look at the camera and breathe]}
+
+\NormalTok{\{somber: The turn\}[0.40]Now [0.35]the [0.30]mood [0.35]changes [0.30]word [0.30]by [0.25]word.}
+
+\NormalTok{\{bright\}[0.35]Every [0.30]word [0.30]and [0.30]comment [0.35]has [0.30]its [0.30]own [0.30]time.}
+\end{Highlighting}
+\end{Shaded}
+
+\subsection{Mistakes that bite}\label{mistakes-that-bite}
+
+\begin{itemize}
+\tightlist
+\item
+  \textbf{Forgetting a prefix.} The score is rejected and the offending source line is
+  reported. Never ship a take with incomplete timing.
+\item
+  \textbf{Writing \texttt{{[}smile{]}} without a number.} Comments are displayed and timed too.
+  Use \texttt{{[}1.0{]}\ {[}smile{]}}.
+\item
+  \textbf{Using \texttt{{[}0:20{]}} or \texttt{{[}mm:ss{]}}.} Old anchors are rejected. Write word
+  durations instead.
+\item
+  \textbf{Writing \texttt{{[}Pause\ 10\ seconds{]}} and expecting it to count.} It is an untimed
+  comment and is rejected. Use \texttt{{[}10.0{]}\ {[}Pause\ 10\ seconds{]}} or \texttt{{[}10.0{]}} alone.
+\item
+  \textbf{Putting a number in the wrong place.} \texttt{{[}0.4{]}\ word} times the next token;
+  \texttt{{[}0.4{]}} at the end of a paragraph is a silent beat, not a prefix for the next
+  paragraph.
+\item
+  \textbf{Using a made-up mood.} \texttt{\{happy\}} is shown literally and reported. Use the
+  five moods or \texttt{\{\#rrggbb\}}.
+\item
+  \textbf{Assuming the app will stretch the last section.} It will not; the total is
+  the sum.
+\end{itemize}
+
+\subsection{Using this guide}\label{using-this-guide}
+
+This file is the single canonical copy. It carries skill frontmatter, so to make
+it discoverable by opencode, copy it to
+\texttt{.opencode/skill/teleprompter-script/SKILL.md}.
+
+\end{document}

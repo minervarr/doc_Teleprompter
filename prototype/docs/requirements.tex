@@ -1,0 +1,233 @@
+% Options for packages loaded elsewhere
+\PassOptionsToPackage{unicode}{hyperref}
+\PassOptionsToPackage{hyphens}{url}
+\documentclass[
+]{article}
+\usepackage{xcolor}
+\usepackage{amsmath,amssymb}
+\setcounter{secnumdepth}{-\maxdimen} % remove section numbering
+\usepackage{iftex}
+\ifPDFTeX
+  \usepackage[T1]{fontenc}
+  \usepackage[utf8]{inputenc}
+  \usepackage{textcomp} % provide euro and other symbols
+\else % if luatex or xetex
+  \usepackage{unicode-math} % this also loads fontspec
+  \defaultfontfeatures{Scale=MatchLowercase}
+  \defaultfontfeatures[\rmfamily]{Ligatures=TeX,Scale=1}
+\fi
+\usepackage{lmodern}
+\ifPDFTeX\else
+  % xetex/luatex font selection
+\fi
+% Use upquote if available, for straight quotes in verbatim environments
+\IfFileExists{upquote.sty}{\usepackage{upquote}}{}
+\IfFileExists{microtype.sty}{% use microtype if available
+  \usepackage[]{microtype}
+  \UseMicrotypeSet[protrusion]{basicmath} % disable protrusion for tt fonts
+}{}
+\makeatletter
+\@ifundefined{KOMAClassName}{% if non-KOMA class
+  \IfFileExists{parskip.sty}{%
+    \usepackage{parskip}
+  }{% else
+    \setlength{\parindent}{0pt}
+    \setlength{\parskip}{6pt plus 2pt minus 1pt}}
+}{% if KOMA class
+  \KOMAoptions{parskip=half}}
+\makeatother
+\usepackage{color}
+\usepackage{fancyvrb}
+\newcommand{\VerbBar}{|}
+\newcommand{\VERB}{\Verb[commandchars=\\\{\}]}
+\DefineVerbatimEnvironment{Highlighting}{Verbatim}{commandchars=\\\{\}}
+% Add ',fontsize=\small' for more characters per line
+\newenvironment{Shaded}{}{}
+\newcommand{\AlertTok}[1]{\textcolor[rgb]{1.00,0.00,0.00}{\textbf{#1}}}
+\newcommand{\AnnotationTok}[1]{\textcolor[rgb]{0.38,0.63,0.69}{\textbf{\textit{#1}}}}
+\newcommand{\AttributeTok}[1]{\textcolor[rgb]{0.49,0.56,0.16}{#1}}
+\newcommand{\BaseNTok}[1]{\textcolor[rgb]{0.25,0.63,0.44}{#1}}
+\newcommand{\BuiltInTok}[1]{\textcolor[rgb]{0.00,0.50,0.00}{#1}}
+\newcommand{\CharTok}[1]{\textcolor[rgb]{0.25,0.44,0.63}{#1}}
+\newcommand{\CommentTok}[1]{\textcolor[rgb]{0.38,0.63,0.69}{\textit{#1}}}
+\newcommand{\CommentVarTok}[1]{\textcolor[rgb]{0.38,0.63,0.69}{\textbf{\textit{#1}}}}
+\newcommand{\ConstantTok}[1]{\textcolor[rgb]{0.53,0.00,0.00}{#1}}
+\newcommand{\ControlFlowTok}[1]{\textcolor[rgb]{0.00,0.44,0.13}{\textbf{#1}}}
+\newcommand{\DataTypeTok}[1]{\textcolor[rgb]{0.56,0.13,0.00}{#1}}
+\newcommand{\DecValTok}[1]{\textcolor[rgb]{0.25,0.63,0.44}{#1}}
+\newcommand{\DocumentationTok}[1]{\textcolor[rgb]{0.73,0.13,0.13}{\textit{#1}}}
+\newcommand{\ErrorTok}[1]{\textcolor[rgb]{1.00,0.00,0.00}{\textbf{#1}}}
+\newcommand{\ExtensionTok}[1]{#1}
+\newcommand{\FloatTok}[1]{\textcolor[rgb]{0.25,0.63,0.44}{#1}}
+\newcommand{\FunctionTok}[1]{\textcolor[rgb]{0.02,0.16,0.49}{#1}}
+\newcommand{\ImportTok}[1]{\textcolor[rgb]{0.00,0.50,0.00}{\textbf{#1}}}
+\newcommand{\InformationTok}[1]{\textcolor[rgb]{0.38,0.63,0.69}{\textbf{\textit{#1}}}}
+\newcommand{\KeywordTok}[1]{\textcolor[rgb]{0.00,0.44,0.13}{\textbf{#1}}}
+\newcommand{\NormalTok}[1]{#1}
+\newcommand{\OperatorTok}[1]{\textcolor[rgb]{0.40,0.40,0.40}{#1}}
+\newcommand{\OtherTok}[1]{\textcolor[rgb]{0.00,0.44,0.13}{#1}}
+\newcommand{\PreprocessorTok}[1]{\textcolor[rgb]{0.74,0.48,0.00}{#1}}
+\newcommand{\RegionMarkerTok}[1]{#1}
+\newcommand{\SpecialCharTok}[1]{\textcolor[rgb]{0.25,0.44,0.63}{#1}}
+\newcommand{\SpecialStringTok}[1]{\textcolor[rgb]{0.73,0.40,0.53}{#1}}
+\newcommand{\StringTok}[1]{\textcolor[rgb]{0.25,0.44,0.63}{#1}}
+\newcommand{\VariableTok}[1]{\textcolor[rgb]{0.10,0.09,0.49}{#1}}
+\newcommand{\VerbatimStringTok}[1]{\textcolor[rgb]{0.25,0.44,0.63}{#1}}
+\newcommand{\WarningTok}[1]{\textcolor[rgb]{0.38,0.63,0.69}{\textbf{\textit{#1}}}}
+\usepackage{longtable,booktabs,array}
+\usepackage{caption}
+\captionsetup[table]{skip=6pt}
+\newcounter{none} % for unnumbered tables
+\usepackage{calc} % for calculating minipage widths
+% Correct order of tables after \paragraph or \subparagraph
+\usepackage{etoolbox}
+\makeatletter
+\patchcmd\longtable{\par}{\if@noskipsec\mbox{}\fi\par}{}{}
+\makeatother
+% Allow footnotes in longtable head/foot
+\IfFileExists{footnotehyper.sty}{\usepackage{footnotehyper}}{\usepackage{footnote}}
+\makesavenoteenv{longtable}
+\setlength{\emergencystretch}{3em} % prevent overfull lines
+\providecommand{\tightlist}{%
+  \setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
+\usepackage{bookmark}
+\IfFileExists{xurl.sty}{\usepackage{xurl}}{} % add URL line breaks if available
+\urlstyle{same}
+% fallback for those not using the hyperref driver hyperxmp:
+\makeatletter
+\@ifundefined{xmpquote}{\newcommand{\xmpquote}[1]{#1}}{}
+\makeatother
+\hypersetup{
+  hidelinks,
+  pdfcreator={LaTeX via pandoc}}
+
+\author{}
+\date{}
+
+\begin{document}
+
+\section{Essential requirements}\label{essential-requirements}
+
+These are the user\textquotesingle s answers from the planning session, preserved \textbf{verbatim}.
+Spelling and wording are intentionally unmodified.
+
+\subsection{How literal should ``every letter has its own time'' be?}\label{how-literal-should-every-letter-has-its-own-time-be}
+
+This is defined on the script itself; like the app only sums the total time. Who defines how much is the author of the script.
+
+\subsection{Should the scroll and spotlight follow individual words, or only paragraph totals?}\label{should-the-scroll-and-spotlight-follow-individual-words-or-only-paragraph-totals}
+
+Word timing, line highlight (Recommended)
+
+\subsection{What should happen to {[}mm:ss{]} anchors, -\/-duration, ↑/↓ and the duration presets?}\label{what-should-happen-to-mmss-anchors---duration--and-the-duration-presets}
+
+I don\textquotesingle t get it, like on the teleprompter the user doesn\textquotesingle t see that; inside the script is needed to know how much time it needs that word; check previous answers to continue.
+
+\subsection{Do you still want a small script header for non-time settings such as reading-line height, alignment, spotlight and mood?}\label{do-you-still-want-a-small-script-header-for-non-time-settings-such-as-reading-line-height-alignment-spotlight-and-mood}
+
+All scripts are going to be detailed, the authors must define how much time every word needs; like also could happen that per word every single word has its own mood/feeling, and with the color help is possible to mimetize better; by that reason I still think is needed a commend, like {[}smile a moment and them...{]} also defined by the author, so that as a comment is not counted on the amount of time needed, but will be shown to help the client while reading the script.
+
+\begin{center}\rule{0.5\linewidth}{0.5pt}\end{center}
+
+\section{Design derived from those answers (not verbatim)}\label{design-derived-from-those-answers-not-verbatim}
+
+\begin{itemize}
+\tightlist
+\item
+  The script is the score. The author writes every displayed word\textquotesingle s and every comment\textquotesingle s
+  duration in seconds.
+\item
+  The app strips the annotations, displays only the words/comments/colours, sums the
+  durations, and shows that sum as the read total.
+\item
+  Word timing drives scrolling at word boundaries, so a long \texttt{Ahhhhh} gets the time the
+  author gives it.
+\item
+  Karaoke is word-level for spoken text: unread words are grey, the active word fills
+  from grey to its final colour over exactly its duration, and finished words stay lit.
+  Comments are a separate amber, italic annotation style and brighten uniformly over
+  their own beat; they never look like lyrics.
+\item
+  Moods/feelings are per word and rendered as colours.
+\item
+  Every displayed token needs a positive time. \texttt{{[}1.5{]}\ {[}comment{]}} is shown and costs
+  1.5 seconds; bare \texttt{{[}comment{]}} is rejected; \texttt{{[}2.0{]}} alone is a silent 2-second pause.
+\item
+  \texttt{{[}mm:ss{]}} anchors, \texttt{-\/-duration}, the duration presets and the duration arrow bindings
+  are removed. The HUD total is calculated, not configured.
+\end{itemize}
+
+\subsection{Update 2026-10-22 (later user decision)}\label{update-2026-10-22-later-user-decision}
+
+The user tightened the contract after seeing the first timed build:
+
+\begin{itemize}
+\tightlist
+\item
+  The app must refuse to run unless \textbf{everything} displayed is detailed with a positive
+  \texttt{{[}seconds{]}} time. There is no estimated fallback, no \texttt{est} marker and no \texttt{\textasciitilde{}} total.
+\item
+  Comments are still not spoken, but they are visible, so they need their own positive
+  time and it counts toward the total.
+\item
+  The old line-level spotlight was replaced by Apple-Music-style word karaoke: spoken
+  words start grey and the current word fills left-to-right from zero to full brightness.
+\item
+  Bracketed comments are deliberately not styled like lyrics: they are amber and italic,
+  with a chip behind inline comments and a smaller monospace card with an amber left rule
+  for comment-only paragraphs. They brighten uniformly over their own beat; \texttt{M} does not
+  recolour them. This keeps stage directions obviously different from readable text.
+\item
+  The 1.5-second timed comment in the bundled sample was being highlighted for only about
+  0.78 s because wrapped continuation bands received synthetic start times. The word clock
+  is now the sole authority for the comment ramp, so the comment owns exactly 1.5 s.
+\item
+  Standalone comments and silent beats are \textbf{sections}. While one is active, a top-centre
+  card shows its title, remaining time, total time and progress. Normal spoken text and
+  inline comments do not trigger it. This gives the presenter a dedicated timer for long
+  waits without changing the script format.
+\end{itemize}
+
+\subsection{Proposed syntax}\label{proposed-syntax}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{\{warm\}[0.45]Good [0.30]morning, [0.55]everyone!}
+\NormalTok{[0.35]It\textquotesingle{}s [0.20]so [0.50]wonderful [0.25]to [0.20]see [0.25]you [0.25]all [0.45]today.}
+
+\NormalTok{[1.0] [smile and let the room settle]}
+
+\NormalTok{\{somber\}[0.40]But [0.30]here [0.50]is [0.25]the [0.45]thing.}
+
+\NormalTok{[1.5] [look at the camera]}
+
+\NormalTok{\{bright\}[0.35]Thank [0.30]you.}
+\end{Highlighting}
+\end{Shaded}
+
+{\def\LTcaptype{none} % do not increment counter
+\begin{longtable}[]{@{}ll@{}}
+\toprule\noalign{}
+Syntax & Meaning \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+\texttt{{[}0.45{]}word} & 0.45 seconds for the following word \\
+\texttt{\{warm\}{[}0.45{]}word} & the word is warm-coloured and takes 0.45 seconds \\
+\texttt{\{warm\}} / \texttt{\{warm:\ Opening\}} & mood/feeling from here on; optionally names a theme \\
+\texttt{\{\#ffcc00\}} & custom colour \\
+\texttt{{[}1.0{]}\ {[}smile\ and\ nod{]}} & comment: shown dimmed and italic, 1.0 second counted \\
+\texttt{{[}1.5{]}\ {[}look\ at\ the\ camera{]}} & timed comment: shown, 1.5 seconds counted \\
+\texttt{{[}2.0{]}} & timed silence: 2 seconds counted \\
+\end{longtable}
+}
+
+Every displayed word and comment needs a positive explicit duration. Missing or zero
+timing is a hard error with the source line; nothing is estimated or rescaled.
+
+\begin{center}\rule{0.5\linewidth}{0.5pt}\end{center}
+
+Progress, current limitations and next steps: see \href{ROADMAP.md}{\texttt{ROADMAP.md}}.
+
+\end{document}

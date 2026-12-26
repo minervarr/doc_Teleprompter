@@ -1,0 +1,129 @@
+% Options for packages loaded elsewhere
+\PassOptionsToPackage{unicode}{hyperref}
+\PassOptionsToPackage{hyphens}{url}
+\documentclass[
+]{article}
+\usepackage{xcolor}
+\usepackage{amsmath,amssymb}
+\setcounter{secnumdepth}{-\maxdimen} % remove section numbering
+\usepackage{iftex}
+\ifPDFTeX
+  \usepackage[T1]{fontenc}
+  \usepackage[utf8]{inputenc}
+  \usepackage{textcomp} % provide euro and other symbols
+\else % if luatex or xetex
+  \usepackage{unicode-math} % this also loads fontspec
+  \defaultfontfeatures{Scale=MatchLowercase}
+  \defaultfontfeatures[\rmfamily]{Ligatures=TeX,Scale=1}
+\fi
+\usepackage{lmodern}
+\ifPDFTeX\else
+  % xetex/luatex font selection
+\fi
+% Use upquote if available, for straight quotes in verbatim environments
+\IfFileExists{upquote.sty}{\usepackage{upquote}}{}
+\IfFileExists{microtype.sty}{% use microtype if available
+  \usepackage[]{microtype}
+  \UseMicrotypeSet[protrusion]{basicmath} % disable protrusion for tt fonts
+}{}
+\makeatletter
+\@ifundefined{KOMAClassName}{% if non-KOMA class
+  \IfFileExists{parskip.sty}{%
+    \usepackage{parskip}
+  }{% else
+    \setlength{\parindent}{0pt}
+    \setlength{\parskip}{6pt plus 2pt minus 1pt}}
+}{% if KOMA class
+  \KOMAoptions{parskip=half}}
+\makeatother
+\setlength{\emergencystretch}{3em} % prevent overfull lines
+\providecommand{\tightlist}{%
+  \setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
+\usepackage{bookmark}
+\IfFileExists{xurl.sty}{\usepackage{xurl}}{} % add URL line breaks if available
+\urlstyle{same}
+% fallback for those not using the hyperref driver hyperxmp:
+\makeatletter
+\@ifundefined{xmpquote}{\newcommand{\xmpquote}[1]{#1}}{}
+\makeatother
+\hypersetup{
+  hidelinks,
+  pdfcreator={LaTeX via pandoc}}
+
+\author{}
+\date{}
+
+\begin{document}
+
+\section{Roadmap}\label{roadmap}
+
+The C++ port is feature-complete against the current Python behaviour contract
+for the score, scrolling, karaoke, HUD, sections, library, fullscreen and
+recording. The remaining work is polish and platform reach.
+
+\subsection{Done in this port}\label{done-in-this-port}
+
+\begin{itemize}
+\tightlist
+\item
+  Strict timed-score parser with UTF-8 offsets, comments, silent beats, moods,
+  themes and source-line errors.
+\item
+  Word-knot timeline, reading line, karaoke fill, comment chips/cards, section
+  timer, HUD dimming, countdown and progress hairline.
+\item
+  Windowed library with recents, read times, \texttt{needs\ timing} cards, test script,
+  built-in picker, Ctrl+R/Ctrl+O/F5/L reload paths.
+\item
+  Vulkan rendering through Vk\_Canvas + RasterFont, fullscreen switching through
+  App\_shell, idle inhibition, clean ffmpeg recording and \texttt{-\/-check}.
+\item
+  Pure core tests, sample/Python parity checks and screenshot captures.
+\end{itemize}
+
+\subsection{Next polish}\label{next-polish}
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\tightlist
+\item
+  \textbf{Window title per script.} Add \texttt{Host::setWindowTitle()} + Wayland
+  \texttt{xdg\_toplevel\_set\_title}, then show the filename / "Test script".
+\item
+  \textbf{Native file picker.} Optional xdg-desktop-portal \texttt{FileChooser} path behind
+  a runtime probe; keep the built-in picker as the fallback.
+\item
+  \textbf{Pointer drag seeking.} Wheel scrubbing exists; press-drag on the script
+  area would match a touchpad better.
+\item
+  \textbf{HiDPI verification.} The font scale is monitor-height based; test a 2×
+  buffer-scale output and a portrait display.
+\item
+  \textbf{Audio pre-roll.} PipeWire\textquotesingle s source startup can miss the first fraction of
+  a very short take; a short pre-roll or \texttt{-thread\_queue\_size} experiment would
+  make 1--2 s test recordings carry audio.
+\item
+  \textbf{Framework upstreaming.} Push the App\_shell fullscreen/console patches and
+  keep the pinned submodule SHAs current.
+\item
+  \textbf{Packaging.} Provide an Arch PKGBUILD/desktop file that installs the
+  executable, assets, fonts, sample and a \texttt{.desktop} entry with the same app id.
+\end{enumerate}
+
+\subsection{Explicit non-goals}\label{explicit-non-goals}
+
+\begin{itemize}
+\tightlist
+\item
+  No camera preview.
+\item
+  No script compositing into the recording.
+\item
+  No duration resampling, estimates or \texttt{-\/-duration}.
+\item
+  No user-facing config file; only the disposable recents cache.
+\item
+  No second script format or plugin system.
+\end{itemize}
+
+\end{document}

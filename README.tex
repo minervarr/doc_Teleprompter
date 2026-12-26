@@ -1,0 +1,447 @@
+% Options for packages loaded elsewhere
+\PassOptionsToPackage{unicode}{hyperref}
+\PassOptionsToPackage{hyphens}{url}
+\documentclass[
+]{article}
+\usepackage{xcolor}
+\usepackage{amsmath,amssymb}
+\setcounter{secnumdepth}{-\maxdimen} % remove section numbering
+\usepackage{iftex}
+\ifPDFTeX
+  \usepackage[T1]{fontenc}
+  \usepackage[utf8]{inputenc}
+  \usepackage{textcomp} % provide euro and other symbols
+\else % if luatex or xetex
+  \usepackage{unicode-math} % this also loads fontspec
+  \defaultfontfeatures{Scale=MatchLowercase}
+  \defaultfontfeatures[\rmfamily]{Ligatures=TeX,Scale=1}
+\fi
+\usepackage{lmodern}
+\ifPDFTeX\else
+  % xetex/luatex font selection
+\fi
+% Use upquote if available, for straight quotes in verbatim environments
+\IfFileExists{upquote.sty}{\usepackage{upquote}}{}
+\IfFileExists{microtype.sty}{% use microtype if available
+  \usepackage[]{microtype}
+  \UseMicrotypeSet[protrusion]{basicmath} % disable protrusion for tt fonts
+}{}
+\makeatletter
+\@ifundefined{KOMAClassName}{% if non-KOMA class
+  \IfFileExists{parskip.sty}{%
+    \usepackage{parskip}
+  }{% else
+    \setlength{\parindent}{0pt}
+    \setlength{\parskip}{6pt plus 2pt minus 1pt}}
+}{% if KOMA class
+  \KOMAoptions{parskip=half}}
+\makeatother
+\usepackage{color}
+\usepackage{fancyvrb}
+\newcommand{\VerbBar}{|}
+\newcommand{\VERB}{\Verb[commandchars=\\\{\}]}
+\DefineVerbatimEnvironment{Highlighting}{Verbatim}{commandchars=\\\{\}}
+% Add ',fontsize=\small' for more characters per line
+\newenvironment{Shaded}{}{}
+\newcommand{\AlertTok}[1]{\textcolor[rgb]{1.00,0.00,0.00}{\textbf{#1}}}
+\newcommand{\AnnotationTok}[1]{\textcolor[rgb]{0.38,0.63,0.69}{\textbf{\textit{#1}}}}
+\newcommand{\AttributeTok}[1]{\textcolor[rgb]{0.49,0.56,0.16}{#1}}
+\newcommand{\BaseNTok}[1]{\textcolor[rgb]{0.25,0.63,0.44}{#1}}
+\newcommand{\BuiltInTok}[1]{\textcolor[rgb]{0.00,0.50,0.00}{#1}}
+\newcommand{\CharTok}[1]{\textcolor[rgb]{0.25,0.44,0.63}{#1}}
+\newcommand{\CommentTok}[1]{\textcolor[rgb]{0.38,0.63,0.69}{\textit{#1}}}
+\newcommand{\CommentVarTok}[1]{\textcolor[rgb]{0.38,0.63,0.69}{\textbf{\textit{#1}}}}
+\newcommand{\ConstantTok}[1]{\textcolor[rgb]{0.53,0.00,0.00}{#1}}
+\newcommand{\ControlFlowTok}[1]{\textcolor[rgb]{0.00,0.44,0.13}{\textbf{#1}}}
+\newcommand{\DataTypeTok}[1]{\textcolor[rgb]{0.56,0.13,0.00}{#1}}
+\newcommand{\DecValTok}[1]{\textcolor[rgb]{0.25,0.63,0.44}{#1}}
+\newcommand{\DocumentationTok}[1]{\textcolor[rgb]{0.73,0.13,0.13}{\textit{#1}}}
+\newcommand{\ErrorTok}[1]{\textcolor[rgb]{1.00,0.00,0.00}{\textbf{#1}}}
+\newcommand{\ExtensionTok}[1]{#1}
+\newcommand{\FloatTok}[1]{\textcolor[rgb]{0.25,0.63,0.44}{#1}}
+\newcommand{\FunctionTok}[1]{\textcolor[rgb]{0.02,0.16,0.49}{#1}}
+\newcommand{\ImportTok}[1]{\textcolor[rgb]{0.00,0.50,0.00}{\textbf{#1}}}
+\newcommand{\InformationTok}[1]{\textcolor[rgb]{0.38,0.63,0.69}{\textbf{\textit{#1}}}}
+\newcommand{\KeywordTok}[1]{\textcolor[rgb]{0.00,0.44,0.13}{\textbf{#1}}}
+\newcommand{\NormalTok}[1]{#1}
+\newcommand{\OperatorTok}[1]{\textcolor[rgb]{0.40,0.40,0.40}{#1}}
+\newcommand{\OtherTok}[1]{\textcolor[rgb]{0.00,0.44,0.13}{#1}}
+\newcommand{\PreprocessorTok}[1]{\textcolor[rgb]{0.74,0.48,0.00}{#1}}
+\newcommand{\RegionMarkerTok}[1]{#1}
+\newcommand{\SpecialCharTok}[1]{\textcolor[rgb]{0.25,0.44,0.63}{#1}}
+\newcommand{\SpecialStringTok}[1]{\textcolor[rgb]{0.73,0.40,0.53}{#1}}
+\newcommand{\StringTok}[1]{\textcolor[rgb]{0.25,0.44,0.63}{#1}}
+\newcommand{\VariableTok}[1]{\textcolor[rgb]{0.10,0.09,0.49}{#1}}
+\newcommand{\VerbatimStringTok}[1]{\textcolor[rgb]{0.25,0.44,0.63}{#1}}
+\newcommand{\WarningTok}[1]{\textcolor[rgb]{0.38,0.63,0.69}{\textbf{\textit{#1}}}}
+\usepackage{longtable,booktabs,array}
+\usepackage{caption}
+\captionsetup[table]{skip=6pt}
+\newcounter{none} % for unnumbered tables
+\usepackage{calc} % for calculating minipage widths
+% Correct order of tables after \paragraph or \subparagraph
+\usepackage{etoolbox}
+\makeatletter
+\patchcmd\longtable{\par}{\if@noskipsec\mbox{}\fi\par}{}{}
+\makeatother
+% Allow footnotes in longtable head/foot
+\IfFileExists{footnotehyper.sty}{\usepackage{footnotehyper}}{\usepackage{footnote}}
+\makesavenoteenv{longtable}
+\usepackage{graphicx}
+\makeatletter
+\newsavebox\pandoc@box
+\newcommand*\pandocbounded[1]{% scales image to fit in text height/width
+  \sbox\pandoc@box{#1}%
+  \Gscale@div\@tempa{\textheight}{\dimexpr\ht\pandoc@box+\dp\pandoc@box\relax}%
+  \Gscale@div\@tempb{\linewidth}{\wd\pandoc@box}%
+  \ifdim\@tempb\p@<\@tempa\p@\let\@tempa\@tempb\fi% select the smaller of both
+  \ifdim\@tempa\p@<\p@\scalebox{\@tempa}{\usebox\pandoc@box}%
+  \else\usebox{\pandoc@box}%
+  \fi%
+}
+% Set default figure placement to htbp
+\def\fps@figure{htbp}
+\makeatother
+\setlength{\emergencystretch}{3em} % prevent overfull lines
+\providecommand{\tightlist}{%
+  \setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
+\usepackage{bookmark}
+\IfFileExists{xurl.sty}{\usepackage{xurl}}{} % add URL line breaks if available
+\urlstyle{same}
+% fallback for those not using the hyperref driver hyperxmp:
+\makeatletter
+\@ifundefined{xmpquote}{\newcommand{\xmpquote}[1]{#1}}{}
+\makeatother
+\hypersetup{
+  hidelinks,
+  pdfcreator={LaTeX via pandoc}}
+
+\author{}
+\date{}
+
+\begin{document}
+
+\section{Teleprompter\_Vk}\label{teleprompter_vk}
+
+A Vulkan/Wayland teleprompter for Linux, ported from the Python/GTK4
+\href{../teleprompter}{\texttt{teleprompter}} project. The script is a strict timing score;
+the presenter sees a fullscreen scrolling read while \texttt{ffmpeg} records the camera
+and microphone \textbf{without ever compositing the script into the video}.
+
+This repository is deliberately organised like the other minervarr desktop
+projects (Matrix\_Player, Klend-ario): a small portable core, a Vulkan frontend,
+first-party framework submodules, and the original Python implementation kept
+in \texttt{prototype/} as the behavioural reference.
+
+\pandocbounded{\includegraphics[keepaspectratio,alt={Teleprompter at 1920x1080}]{docs/screenshot.png}}
+
+\subsection{Build}\label{build}
+
+Requirements (Arch names in parentheses):
+
+\begin{itemize}
+\tightlist
+\item
+  CMake ≥ 3.22 and Ninja
+\item
+  a C++17 compiler
+\item
+  Vulkan loader + headers (\texttt{vulkan-icd-loader}, \texttt{vulkan-headers})
+\item
+  Slang compiler (\texttt{slangc}, in the Vulkan SDK)
+\item
+  Wayland client/cursor, xkbcommon, protocols + scanner (\texttt{wayland},
+  \texttt{wayland-protocols}, \texttt{xkbcommon})
+\item
+  \texttt{ffmpeg} / \texttt{ffprobe}
+\end{itemize}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\FunctionTok{git}\NormalTok{ submodule update }\AttributeTok{{-}{-}init} \AttributeTok{{-}{-}recursive}
+\ExtensionTok{./scripts/build.sh}                  \CommentTok{\# Debug into build/ (tests included)}
+\ExtensionTok{./scripts/verify.sh}
+\end{Highlighting}
+\end{Shaded}
+
+\texttt{scripts/build.sh} is the friendly front end: a stdlib-only Python zipapp
+(\texttt{scripts/teleprompter\_builder.pyz}) around cmake + ninja. On a terminal it
+offers the build type; otherwise it builds Debug.
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\ExtensionTok{./scripts/build.sh}\NormalTok{ build }\AttributeTok{{-}{-}release}   \CommentTok{\# Release into build\_release/ (no tests)}
+\ExtensionTok{./scripts/build.sh}\NormalTok{ build }\AttributeTok{{-}{-}no{-}gui}    \CommentTok{\# portable core + tests only}
+\ExtensionTok{./scripts/build.sh} \AttributeTok{{-}{-}version}
+\ExtensionTok{./scripts/build.sh}\NormalTok{ build }\AttributeTok{{-}{-}dry{-}run}
+\end{Highlighting}
+\end{Shaded}
+
+It probes for \texttt{slangc} (or \texttt{\$VULKAN\_SDK}) and the Wayland/xkb development files,
+enables the window automatically when they are present, and falls back to a
+core-only build when they are not; \texttt{-\/-gui} forces it and \texttt{-\/-no-gui} skips it.
+Tests are Debug-only. The direct cmake recipe is equivalent:
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\FunctionTok{cmake} \AttributeTok{{-}S}\NormalTok{ . }\AttributeTok{{-}B}\NormalTok{ build }\AttributeTok{{-}G}\NormalTok{ Ninja }\AttributeTok{{-}DCMAKE\_BUILD\_TYPE}\OperatorTok{=}\NormalTok{Debug}
+\FunctionTok{cmake} \AttributeTok{{-}{-}build}\NormalTok{ build}
+\ExtensionTok{ctest} \AttributeTok{{-}{-}test{-}dir}\NormalTok{ build }\AttributeTok{{-}{-}output{-}on{-}failure}
+\end{Highlighting}
+\end{Shaded}
+
+The executable lands at \texttt{build/gui/teleprompter} (or
+\texttt{build\_release/gui/teleprompter}); shaders, fonts and the bundled test score are
+copied beside it automatically. Run it from anywhere:
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\ExtensionTok{./build/gui/teleprompter}                 \CommentTok{\# library, fullscreen on the current output}
+\ExtensionTok{./build/gui/teleprompter}\NormalTok{ my{-}score.txt    }\CommentTok{\# open a score fullscreen on the current output}
+\ExtensionTok{./build/gui/teleprompter} \AttributeTok{{-}{-}windowed}\NormalTok{ my{-}score.txt}
+\ExtensionTok{./build/gui/teleprompter} \AttributeTok{{-}{-}output}\NormalTok{ DP{-}2 my{-}score.txt  }\CommentTok{\# or any Wayland connector}
+\end{Highlighting}
+\end{Shaded}
+
+\texttt{scripts/run.sh} runs an existing build (Debug preferred, then Release) or
+builds Debug first.
+
+\subsection{Command line}\label{command-line}
+
+\begin{verbatim}
+teleprompter [script] [--line PCT] [--output CONNECTOR] [--font FACE]
+             [--device DEV] [--audio SRC] [--size WIDTHxHEIGHT] [--fps N]
+             [--windowed]
+teleprompter --print-timing [--words] [script]
+teleprompter --check
+\end{verbatim}
+
+\begin{itemize}
+\tightlist
+\item
+  \texttt{-\/-print-timing} validates a score and prints paragraph starts and the summed
+  total; it exits 1 and names the source line when timing is incomplete.
+\item
+  \texttt{-\/-words} adds every word/comment/pause to that dump.
+\item
+  \texttt{-\/-check} opens the camera and microphone for one second each and exits
+  non-zero on failure.
+\item
+  \texttt{-\/-size} must be an even \texttt{WIDTHxHEIGHT}; \texttt{1280x720} is the recording default.
+\item
+  \texttt{-\/-output} selects the Wayland connector for the fullscreen window (for
+  example \texttt{DP-2}). With no \texttt{-\/-output}, the compositor chooses the current
+  output. A purely windowed surface cannot be positioned by a Wayland client,
+  so use fullscreen/\texttt{-\/-output} when the monitor matters.
+\item
+  \texttt{-\/-font} chooses \texttt{newcm} (the default New Computer Modern Sans), \texttt{opendyslexic},
+  or a path to an \texttt{.otf}/\texttt{.ttf} file or a directory of faces. The choice is
+  remembered in \texttt{\$XDG\_STATE\_HOME/teleprompter/settings.json}, whether it came
+  from the in-app menu or from \texttt{-\/-font}.
+\end{itemize}
+
+There is intentionally \textbf{no \texttt{-\/-duration}}: the total is the sum of the
+authored word times.
+
+\subsubsection{Development switches}\label{development-switches}
+
+These exist for automated verification and are not part of the user contract:
+
+\begin{verbatim}
+--capture out.ppm   render 6 frames, write the last one as a PPM, exit
+--seek SECONDS      start the read at a clock position
+--autoplay          start scrolling immediately
+--record-test N     record N seconds, finalize, exit
+--demo-help         open the key map on the first frame
+--demo-picker       open the built-in file picker on the first frame
+--demo-font         open the font menu on the first frame
+\end{verbatim}
+
+\subsection{The score}\label{the-score}
+
+See \href{prototype/skills.md}{\texttt{prototype/skills.md}} for the full authoring guide.
+The short form:
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{\{warm: Welcome\}[0.45]Welcome [0.35]to [0.30]your [0.35]teleprompter.}
+
+\NormalTok{[1.0] [smile — a comment is shown and timed like everything else.]}
+
+\NormalTok{[0.30]Every [0.30]displayed [0.30]word [0.30]needs [0.30]a time.}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{itemize}
+\tightlist
+\item
+  \texttt{{[}seconds{]}} before a word/comment is its duration; the prefix is stripped.
+\item
+  A paragraph containing only mood tags is a header and needs no time.
+\item
+  \texttt{{[}2.0{]}} alone is a silent beat.
+\item
+  \texttt{{[}mm:ss{]}} anchors, zero durations, and bare comments are hard errors.
+\item
+  \texttt{\{mood\}}, \texttt{\{mood:\ Theme\}}, and \texttt{\{\#rrggbb\}} persist until changed.
+\item
+  \texttt{**bold**} and \texttt{*italic*} still work.
+\end{itemize}
+
+\subsection{Keys}\label{keys}
+
+{\def\LTcaptype{none} % do not increment counter
+\begin{longtable}[]{@{}ll@{}}
+\toprule\noalign{}
+Key & Action \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+Space & Start / pause; at the end, restart from the top \\
+R & Start / stop recording \\
+Ctrl+R & Return to the library (refresh it there) \\
+Ctrl+O & Open another script \\
+F / F11 & Toggle fullscreen; Esc leaves it \\
+Up / Down & Move the reading line by 2 \% (Shift+Up/Down is the same) \\
+C & Cycle the reading line (15 / 25 / 35 / 50 \%) \\
+A & Centred / flush-left text \\
+K & Word-by-word karaoke fill \\
+M & Mood colours \\
+T & Choose the script font \\
+Left / Right & Nudge the scroll position \\
+Home / End & Jump to the top / bottom \\
+F5 or L & Reload the current script \\
+H & Show / hide the HUD and section timer \\
+? or F1 & Show the key map \\
+Ctrl+Q & Quit, finalizing any recording first \\
+\end{longtable}
+}
+
+\subsection{Fonts and text quality}\label{fonts-and-text-quality}
+
+OpenDyslexic is available next to New Computer Modern. Press \textbf{T} --- or click
+the \textbf{Font: \ldots{}} button in the library --- to choose. Every screen and every piece
+of text uses the selected face, including stage directions and comments.
+OpenDyslexic is wider, so its preset uses a 0.70 size factor to keep a
+comparable amount of text per line.
+It also lacks em dash, ellipsis and arrow glyphs; those fall back to New
+Computer Modern per style instead of disappearing.
+
+\pandocbounded{\includegraphics[keepaspectratio,alt={OpenDyslexic}]{docs/screenshot-opendyslexic.png}}
+
+The text engine path is \textbf{RasterFont}, not MTSDF: it rasterizes the actual
+Bézier outlines with FreeType at the exact pixel size (8-bit coverage, with
+subpixel phases for small text). That is the highest-quality path for this
+fixed-size UI and is what the app already uses. MTSDF is a different trade-off
+for continuously scaled text; it would be softer at the 11--16 px HUD sizes, so
+it is not the default.
+
+\subsection{What is in here}\label{what-is-in-here}
+
+\begin{verbatim}
+core/                     portable C++17 timing, colours, recents, recorder
+gui/                      Vulkan/Wayland window, text layout, karaoke renderer
+tests/                    stdlib-style assert tests for the pure core
+libs/firstparty/framework/vulkan_font_engine    submodule (font engine)
+libs/firstparty/framework/Vk_Canvas_Lb_LAW       submodule
+assets/fonts/             New Computer Modern, OpenDyslexic and mono faces
+samples/test-script.txt   built-in, read-only demo score
+prototype/                the original Python app, samples, tests and docs
+docs/                     screenshot, porting notes and roadmap
+scripts/                  build / run / verify helpers
+\end{verbatim}
+
+\subsubsection{Engine use}\label{engine-use}
+
+\begin{itemize}
+\tightlist
+\item
+  \textbf{\texttt{Vk\_Canvas\_Lb\_LAW}} supplies the renderer, SDF shape pipeline, wayland
+  platform backend, RasterFont/MSDF text paths, and the \texttt{Canvas} immediate-mode
+  primitives.
+\item
+  \textbf{\texttt{vk\_canvas/app\_shell}} supplies the \texttt{Host}/\texttt{AppView} seam, the raw-Wayland host,
+  paths, and the log-file bootstrap.
+\item
+  The nested \textbf{\texttt{vulkan\_font\_engine}} (with FreeType) is what turns
+  the shipped OTF faces into the per-size glyph cache the renderer uploads.
+\item
+  The original Python/GTK app is \textbf{not linked or run} by the C++ binary.
+\end{itemize}
+
+The app calls small additions to the framework: \texttt{Host::setFullscreen()},
+\texttt{WindowOptions::output} (Wayland connector selection), a console-restore helper
+for CLI modes without a TTY, and an optional extra fd in
+\texttt{WaylandDisplay::dispatch()} so the 16 ms scroll timer is not paced by the
+display\textquotesingle s idle timeout. They live on the framework repositories\textquotesingle{} \texttt{main}
+branches; the submodule commits pinned here are the exact build inputs, so a
+plain \texttt{git\ submodule\ update\ -\/-init\ -\/-recursive} reproduces the build with no
+patch step.
+
+\subsection{Why the port looks different from the GTK app}\label{why-the-port-looks-different-from-the-gtk-app}
+
+GTK/Pango did four jobs the Vulkan path has to do explicitly:
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\tightlist
+\item
+  \textbf{Word wrapping and line measurement} --- \texttt{gui/src/layout.cc} builds lines
+  from measured word widths, and records every glyph\textquotesingle s line and clock.
+\item
+  \textbf{Per-character colouring} --- Pango attributes become per-glyph vertex
+  colours emitted through the same RasterFont atlas.
+\item
+  \textbf{Widgets} --- the HUD, cards, section timer, help card and file picker are
+  immediate-mode shapes, text and hit rectangles redrawn each frame.
+\item
+  \textbf{Scrolling} --- a word-knot \texttt{Timeline} maps script seconds to pixels; the
+  last line lands on the reading line at full weight.
+\end{enumerate}
+
+The timing model, parser, section timer, karaoke maths and formatting are direct
+ports of the Python code; see \texttt{docs/PORTING.md} for the module map and the
+behavioural checks.
+
+\subsection{Recording}\label{recording}
+
+The command is the verified one from the Python app:
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\ExtensionTok{ffmpeg} \AttributeTok{{-}hide\_banner} \AttributeTok{{-}loglevel}\NormalTok{ error }\AttributeTok{{-}nostats} \DataTypeTok{\textbackslash{}}
+  \AttributeTok{{-}f}\NormalTok{ v4l2 }\AttributeTok{{-}input\_format}\NormalTok{ mjpeg }\AttributeTok{{-}video\_size}\NormalTok{ 1280x720 }\AttributeTok{{-}framerate}\NormalTok{ 30 }\AttributeTok{{-}i}\NormalTok{ /dev/video0 }\DataTypeTok{\textbackslash{}}
+  \AttributeTok{{-}f}\NormalTok{ pulse }\AttributeTok{{-}i}\NormalTok{ default }\DataTypeTok{\textbackslash{}}
+  \AttributeTok{{-}c:v}\NormalTok{ libx264 }\AttributeTok{{-}preset}\NormalTok{ veryfast }\AttributeTok{{-}crf}\NormalTok{ 23 }\AttributeTok{{-}pix\_fmt}\NormalTok{ yuv420p }\DataTypeTok{\textbackslash{}}
+  \AttributeTok{{-}c:a}\NormalTok{ aac }\AttributeTok{{-}b:a}\NormalTok{ 160k }\AttributeTok{{-}movflags}\NormalTok{ +faststart }\AttributeTok{{-}y}\NormalTok{ OUT.mp4}
+\end{Highlighting}
+\end{Shaded}
+
+Stop writes \texttt{q} to ffmpeg\textquotesingle s stdin; the recorder falls back to SIGTERM/SIGKILL
+only after timeouts. Takes live in \texttt{recordings/} beside the executable, named
+\texttt{YYYY-MM-DD\_HHMMSS.mp4}.
+
+\subsection{Tests}\label{tests}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\ExtensionTok{ctest} \AttributeTok{{-}{-}test{-}dir}\NormalTok{ build }\AttributeTok{{-}{-}output{-}on{-}failure}      \CommentTok{\# C++ core (Debug only)}
+\ExtensionTok{./scripts/test\_builder.sh}                       \CommentTok{\# the build tool itself}
+\ExtensionTok{./scripts/verify.sh}                             \CommentTok{\# everything below}
+\end{Highlighting}
+\end{Shaded}
+
+\texttt{./build/tests/teleprompter\_core\_tests} can still be run directly. A Release
+configure produces no test targets.
+
+\texttt{scripts/verify.sh} builds Debug, runs CTest and the builder\textquotesingle s tests, builds the
+bundled Python archive, checks its test suite, runs \texttt{-\/-print-timing} on the
+sample, compares the totals, and runs the Vulkan capture on the sample score
+when a Wayland session is available.
+
+\subsection{License}\label{license}
+
+AGPL-3.0-or-later, matching the framework submodules. See \texttt{LICENSE}.
+
+\end{document}

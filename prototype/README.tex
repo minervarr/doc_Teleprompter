@@ -1,0 +1,560 @@
+% Options for packages loaded elsewhere
+\PassOptionsToPackage{unicode}{hyperref}
+\PassOptionsToPackage{hyphens}{url}
+\documentclass[
+]{article}
+\usepackage{xcolor}
+\usepackage{amsmath,amssymb}
+\setcounter{secnumdepth}{-\maxdimen} % remove section numbering
+\usepackage{iftex}
+\ifPDFTeX
+  \usepackage[T1]{fontenc}
+  \usepackage[utf8]{inputenc}
+  \usepackage{textcomp} % provide euro and other symbols
+\else % if luatex or xetex
+  \usepackage{unicode-math} % this also loads fontspec
+  \defaultfontfeatures{Scale=MatchLowercase}
+  \defaultfontfeatures[\rmfamily]{Ligatures=TeX,Scale=1}
+\fi
+\usepackage{lmodern}
+\ifPDFTeX\else
+  % xetex/luatex font selection
+\fi
+% Use upquote if available, for straight quotes in verbatim environments
+\IfFileExists{upquote.sty}{\usepackage{upquote}}{}
+\IfFileExists{microtype.sty}{% use microtype if available
+  \usepackage[]{microtype}
+  \UseMicrotypeSet[protrusion]{basicmath} % disable protrusion for tt fonts
+}{}
+\makeatletter
+\@ifundefined{KOMAClassName}{% if non-KOMA class
+  \IfFileExists{parskip.sty}{%
+    \usepackage{parskip}
+  }{% else
+    \setlength{\parindent}{0pt}
+    \setlength{\parskip}{6pt plus 2pt minus 1pt}}
+}{% if KOMA class
+  \KOMAoptions{parskip=half}}
+\makeatother
+\usepackage{color}
+\usepackage{fancyvrb}
+\newcommand{\VerbBar}{|}
+\newcommand{\VERB}{\Verb[commandchars=\\\{\}]}
+\DefineVerbatimEnvironment{Highlighting}{Verbatim}{commandchars=\\\{\}}
+% Add ',fontsize=\small' for more characters per line
+\newenvironment{Shaded}{}{}
+\newcommand{\AlertTok}[1]{\textcolor[rgb]{1.00,0.00,0.00}{\textbf{#1}}}
+\newcommand{\AnnotationTok}[1]{\textcolor[rgb]{0.38,0.63,0.69}{\textbf{\textit{#1}}}}
+\newcommand{\AttributeTok}[1]{\textcolor[rgb]{0.49,0.56,0.16}{#1}}
+\newcommand{\BaseNTok}[1]{\textcolor[rgb]{0.25,0.63,0.44}{#1}}
+\newcommand{\BuiltInTok}[1]{\textcolor[rgb]{0.00,0.50,0.00}{#1}}
+\newcommand{\CharTok}[1]{\textcolor[rgb]{0.25,0.44,0.63}{#1}}
+\newcommand{\CommentTok}[1]{\textcolor[rgb]{0.38,0.63,0.69}{\textit{#1}}}
+\newcommand{\CommentVarTok}[1]{\textcolor[rgb]{0.38,0.63,0.69}{\textbf{\textit{#1}}}}
+\newcommand{\ConstantTok}[1]{\textcolor[rgb]{0.53,0.00,0.00}{#1}}
+\newcommand{\ControlFlowTok}[1]{\textcolor[rgb]{0.00,0.44,0.13}{\textbf{#1}}}
+\newcommand{\DataTypeTok}[1]{\textcolor[rgb]{0.56,0.13,0.00}{#1}}
+\newcommand{\DecValTok}[1]{\textcolor[rgb]{0.25,0.63,0.44}{#1}}
+\newcommand{\DocumentationTok}[1]{\textcolor[rgb]{0.73,0.13,0.13}{\textit{#1}}}
+\newcommand{\ErrorTok}[1]{\textcolor[rgb]{1.00,0.00,0.00}{\textbf{#1}}}
+\newcommand{\ExtensionTok}[1]{#1}
+\newcommand{\FloatTok}[1]{\textcolor[rgb]{0.25,0.63,0.44}{#1}}
+\newcommand{\FunctionTok}[1]{\textcolor[rgb]{0.02,0.16,0.49}{#1}}
+\newcommand{\ImportTok}[1]{\textcolor[rgb]{0.00,0.50,0.00}{\textbf{#1}}}
+\newcommand{\InformationTok}[1]{\textcolor[rgb]{0.38,0.63,0.69}{\textbf{\textit{#1}}}}
+\newcommand{\KeywordTok}[1]{\textcolor[rgb]{0.00,0.44,0.13}{\textbf{#1}}}
+\newcommand{\NormalTok}[1]{#1}
+\newcommand{\OperatorTok}[1]{\textcolor[rgb]{0.40,0.40,0.40}{#1}}
+\newcommand{\OtherTok}[1]{\textcolor[rgb]{0.00,0.44,0.13}{#1}}
+\newcommand{\PreprocessorTok}[1]{\textcolor[rgb]{0.74,0.48,0.00}{#1}}
+\newcommand{\RegionMarkerTok}[1]{#1}
+\newcommand{\SpecialCharTok}[1]{\textcolor[rgb]{0.25,0.44,0.63}{#1}}
+\newcommand{\SpecialStringTok}[1]{\textcolor[rgb]{0.73,0.40,0.53}{#1}}
+\newcommand{\StringTok}[1]{\textcolor[rgb]{0.25,0.44,0.63}{#1}}
+\newcommand{\VariableTok}[1]{\textcolor[rgb]{0.10,0.09,0.49}{#1}}
+\newcommand{\VerbatimStringTok}[1]{\textcolor[rgb]{0.25,0.44,0.63}{#1}}
+\newcommand{\WarningTok}[1]{\textcolor[rgb]{0.38,0.63,0.69}{\textbf{\textit{#1}}}}
+\usepackage{longtable,booktabs,array}
+\usepackage{caption}
+\captionsetup[table]{skip=6pt}
+\newcounter{none} % for unnumbered tables
+\usepackage{calc} % for calculating minipage widths
+% Correct order of tables after \paragraph or \subparagraph
+\usepackage{etoolbox}
+\makeatletter
+\patchcmd\longtable{\par}{\if@noskipsec\mbox{}\fi\par}{}{}
+\makeatother
+% Allow footnotes in longtable head/foot
+\IfFileExists{footnotehyper.sty}{\usepackage{footnotehyper}}{\usepackage{footnote}}
+\makesavenoteenv{longtable}
+\setlength{\emergencystretch}{3em} % prevent overfull lines
+\providecommand{\tightlist}{%
+  \setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
+\usepackage{bookmark}
+\IfFileExists{xurl.sty}{\usepackage{xurl}}{} % add URL line breaks if available
+\urlstyle{same}
+% fallback for those not using the hyperref driver hyperxmp:
+\makeatletter
+\@ifundefined{xmpquote}{\newcommand{\xmpquote}[1]{#1}}{}
+\makeatother
+\hypersetup{
+  hidelinks,
+  pdfcreator={LaTeX via pandoc}}
+
+\author{}
+\date{}
+
+\begin{document}
+
+\section{Teleprompter}\label{teleprompter}
+
+A no-frills fullscreen teleprompter for Linux that records you with the webcam and
+microphone while you read. The script appears on your screen only --- the recording
+contains just you, clean, with sound.
+
+The script is a \textbf{strict score}: the author writes how long every displayed word and
+comment takes, and optionally the mood/feeling of every word. The app strips those
+annotations, sums them, and uses that sum as the read total. There is no target duration
+to set, and a score with missing timing does not open.
+
+To write or prompt a new score, start with \href{skills.md}{\texttt{skills.md}}.
+
+\subsection{Requirements}\label{requirements}
+
+\begin{itemize}
+\tightlist
+\item
+  Linux with GTK4 and PyGObject (\texttt{sudo\ pacman\ -S\ python-gobject} on Arch)
+\item
+  \texttt{ffmpeg} (\texttt{sudo\ pacman\ -S\ ffmpeg} on Arch)
+\end{itemize}
+
+No pip, no npm, no build step.
+
+\subsection{Run}\label{run}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\ExtensionTok{python3}\NormalTok{ teleprompter.py                       }\CommentTok{\# open the script library}
+\ExtensionTok{python3}\NormalTok{ teleprompter.py my{-}script.txt         }\CommentTok{\# open that script directly}
+\end{Highlighting}
+\end{Shaded}
+
+Useful options:
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\ExtensionTok{python3}\NormalTok{ teleprompter.py }\AttributeTok{{-}{-}line}\NormalTok{ 50             }\CommentTok{\# reading line at mid{-}screen}
+\ExtensionTok{python3}\NormalTok{ teleprompter.py }\AttributeTok{{-}{-}windowed}            \CommentTok{\# keep the prompter windowed}
+\ExtensionTok{python3}\NormalTok{ teleprompter.py }\AttributeTok{{-}{-}device}\NormalTok{ /dev/video2  }\CommentTok{\# pick another camera}
+\ExtensionTok{python3}\NormalTok{ teleprompter.py }\AttributeTok{{-}{-}size}\NormalTok{ 1920x1080      }\CommentTok{\# higher resolution recording}
+\ExtensionTok{python3}\NormalTok{ teleprompter.py }\AttributeTok{{-}{-}print{-}timing}\NormalTok{ samples/test{-}script.txt}
+\ExtensionTok{python3}\NormalTok{ teleprompter.py }\AttributeTok{{-}{-}print{-}timing} \AttributeTok{{-}{-}words}\NormalTok{ samples/test{-}script.txt}
+\ExtensionTok{python3}\NormalTok{ teleprompter.py }\AttributeTok{{-}{-}check}               \CommentTok{\# camera + mic test, then exit}
+\end{Highlighting}
+\end{Shaded}
+
+There is deliberately \textbf{no \texttt{-\/-duration}}: the total is calculated from the script\textquotesingle s
+word and comment times. \texttt{-\/-print-timing} is the way to audit that total before a take;
+it exits non-zero and names the source line when timing is incomplete.
+
+\texttt{-\/-check} opens the camera and the microphone for one second each --- the camera light
+blinks briefly --- and reports whether they work, so a busy camera or a dead microphone
+turns up before a take instead of after it. Exit code is non-zero if anything failed.
+
+\texttt{-\/-size} must be \texttt{WIDTHxHEIGHT} with even numbers (H.264 needs them); \texttt{1280x720} is the
+default.
+
+\subsection{The script library}\label{the-script-library}
+
+Starting the app without a path opens a windowed \textbf{script library}:
+
+\begin{itemize}
+\tightlist
+\item
+  \textbf{Recent scripts} --- every script you have opened, newest first, with its calculated
+  read time, folder, and when it was last opened. A script with incomplete timing says
+  \texttt{needs\ timing}; opening it shows the offending line instead of switching pages.
+\item
+  \textbf{Open script\ldots{}} --- the file picker, filtered to \texttt{*.txt}, \texttt{*.md} and \texttt{*.text}.
+\item
+  \textbf{Test script} --- a built-in demo score, always below the recents, showing its total
+  read time. It is read-only and shipped inside the app, so it never touches your own
+  files.
+\end{itemize}
+
+Choosing a valid script switches to the fullscreen prompter. \textbf{Ctrl+R} returns to the library
+(pausing the read and leaving fullscreen); \textbf{Ctrl+O} opens the file picker from either
+screen. Recording must be stopped before switching scripts.
+
+The recent list is a small cache at
+\texttt{\$XDG\_STATE\_HOME/teleprompter/recents.json} (usually
+\texttt{\textasciitilde{}/.local/state/teleprompter/recents.json}). Delete that file to start with an empty
+list. On the very first launch, an existing \texttt{script.txt} is listed once so it is easy to
+find again.
+
+Edit a script in any editor while the app is open, then press \textbf{F5} (or \textbf{L}) to
+reload it. If the edit introduces missing or zero timing, the reload is refused and the
+previous valid score stays on screen.
+
+\subsection{Single-file build}\label{single-file-build}
+
+The whole app also packs into one executable archive, with nothing beyond the
+requirements above:
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\ExtensionTok{python3}\NormalTok{ tools/build\_pyz.py      }\CommentTok{\# writes teleprompter.pyz in the repo root}
+\ExtensionTok{./teleprompter.pyz}              \CommentTok{\# run it from anywhere}
+\ExtensionTok{python3}\NormalTok{ tools/build\_pyz.py }\AttributeTok{{-}{-}run}      \CommentTok{\# build, then start it}
+\ExtensionTok{python3}\NormalTok{ tools/build\_pyz.py }\AttributeTok{{-}{-}force}    \CommentTok{\# rebuild even when nothing changed}
+\end{Highlighting}
+\end{Shaded}
+
+The built-in test score is embedded in the archive. Your own \texttt{script.txt} and the
+\texttt{recordings/} folder live beside the \texttt{.pyz}, not inside it: drop the file in a folder and
+your script and takes stay next to it. Passing a script path still works
+(\texttt{./teleprompter.pyz\ my-script.txt}), and the recent list follows you between the source
+and the archive because it is stored in XDG state, not next to the app.
+
+\subsection{Keys}\label{keys}
+
+{\def\LTcaptype{none} % do not increment counter
+\begin{longtable}[]{@{}ll@{}}
+\toprule\noalign{}
+Key & Action \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+\textbf{Space} & Start / pause scrolling (at the end, starts over from the top) \\
+\textbf{R} & Start / stop recording \\
+\textbf{Ctrl+R} & Return to the script library (re-reads the list there) \\
+\textbf{Ctrl+O} & Open another script from disk \\
+\textbf{F} / \textbf{F11} & Toggle fullscreen; \textbf{Esc} leaves fullscreen \\
+\textbf{↑ / ↓} & Move the reading line up / down by 2 \% \\
+\textbf{C} & Cycle the reading line through its presets (15 / 25 / 35 / 50 \%) \\
+\textbf{← / →} & Nudge the text up / down \\
+\textbf{Home / End} & Jump to the top / bottom \\
+\textbf{F5} or \textbf{L} & Reload the script file \\
+\textbf{H} & Show / hide the toolbar and section timer \\
+\textbf{A} & Centre the script text / return to a flush left edge \\
+\textbf{K} & Toggle word-by-word karaoke fill \\
+\textbf{M} & Toggle mood colours \\
+\textbf{?} or \textbf{F1} & Show the key map card (any key or click closes it) \\
+\textbf{Ctrl+Q} & Quit (any running recording is finalized first) \\
+\end{longtable}
+}
+
+\subsection{While you read}\label{while-you-read}
+
+The toolbar across the top keeps you oriented without shouting:
+
+\begin{itemize}
+\tightlist
+\item
+  A \textbf{Scripts} button on the left returns to the library, next to the Record button.
+\item
+  A state chip shows where the read is: \textbf{Ready → Playing → Paused → Done}.
+\item
+  When the script names a theme, a second chip shows the mood, the theme and the time
+  left in that theme.
+\item
+  The \textbf{total badge} in the top-right is calculated from the script\textquotesingle s word times. It is
+  read-only.
+\item
+  The \textbf{countdown} next to it turns amber under 30 seconds and red under 10, so the end
+  of the read never surprises you.
+\item
+  When a standalone comment or silent beat is active, a \textbf{section card} appears at the
+  top centre: it names the directive and shows \texttt{0:32\ left\ of\ 0:45} with an amber progress
+  bar. It stays visible when the HUD dims, and disappears on the next spoken paragraph.
+  Inline comments do not start a section card.
+\item
+  A \textbf{hairline progress bar} along the very bottom edge tracks how much of the script is
+  behind you; it fills exactly with the clock, not with the pixel distance.
+\item
+  While the script plays, the toolbar \textbf{fades back} after a few seconds so nothing pulls
+  your eyes off the lens. Move the mouse (or press Space to pause) to bring it back in
+  full; \textbf{H} still hides it completely.
+\item
+  While recording, a \textbf{red frame} rounds the screen, the dot next to the timer blinks and
+  the button turns red --- there is no mistaking a live take.
+\end{itemize}
+
+Press \textbf{?} (or \textbf{F1}) any time and the full key map appears in the middle of the screen.
+
+\subsection{The script is the score}\label{the-script-is-the-score}
+
+The author writes a \texttt{{[}seconds{]}} prefix in front of every displayed word and comment. The
+prefix is stripped before display; the app only sums the numbers:
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{\{warm\}[0.45]Good [0.30]morning, [0.55]everyone!}
+\NormalTok{[0.35]It\textquotesingle{}s [0.20]so [0.50]wonderful [0.25]to [0.20]see [0.25]you [0.25]all [0.45]today.}
+
+\NormalTok{[1.0] [smile and let the room settle]}
+
+\NormalTok{\{somber\}[0.40]But [0.30]here [0.50]is [0.25]the [0.45]thing.}
+
+\NormalTok{[1.5] [look at the camera]}
+
+\NormalTok{\{bright\}[0.35]Thank [0.30]you.}
+\end{Highlighting}
+\end{Shaded}
+
+The presenter sees only:
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{Good morning, everyone!}
+\NormalTok{It\textquotesingle{}s so wonderful to see you all today.}
+
+\NormalTok{[smile and let the room settle]}
+
+\NormalTok{But here is the thing.}
+
+\NormalTok{[look at the camera]}
+
+\NormalTok{Thank you.}
+\end{Highlighting}
+\end{Shaded}
+
+The total above is about \textbf{8.8 s}, so the badge shows \texttt{0:09}.
+
+{\def\LTcaptype{none} % do not increment counter
+\begin{longtable}[]{@{}ll@{}}
+\toprule\noalign{}
+Syntax & Meaning \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+\texttt{{[}0.45{]}word} & 0.45 seconds for the following word \\
+\texttt{\{warm\}{[}0.45{]}word} & the word is warm-coloured and takes 0.45 seconds \\
+\texttt{\{warm\}} / \texttt{\{warm:\ Opening\}} & mood/feeling from here on; optionally names a theme \\
+\texttt{\{\#ffcc00\}} & custom colour, if the built-in moods are not enough \\
+\texttt{{[}1.0{]}\ {[}smile\ and\ nod{]}} & amber annotation with a chip; \textbf{1.0 second} counts \\
+\texttt{{[}1.5{]}\ {[}look\ at\ the\ camera{]}} & timed annotation; \textbf{1.5 seconds} counts \\
+\texttt{{[}2.0{]}} & timed silence: 2 seconds, nothing displayed \\
+\end{longtable}
+}
+
+Rules worth knowing:
+
+\begin{itemize}
+\tightlist
+\item
+  The mood and theme \textbf{persist} across words and paragraphs until the next tag.
+\item
+  You can change the mood between words: \texttt{\{warm\}{[}0.2{]}One\ \{somber\}{[}0.3{]}Two.}
+\item
+  A paragraph containing only mood tags is a header; it sets the state for the next
+  paragraph and displays nothing.
+\item
+  \textbf{Every displayed word and every comment needs a positive \texttt{{[}seconds{]}} prefix.}
+  There is no estimated fallback: a score with missing or zero timing is refused with
+  the source line that needs attention.
+\item
+  A comment can be inline (\texttt{{[}0.4{]}Hi\ {[}0.3{]}{[}smile{]}\ {[}0.3{]}there.}) or on its own paragraph.
+  It is italic, and its authored time counts toward the read. A standalone comment is
+  also a \textbf{section}: its top-centre timer shows the authored start, remaining and total.
+\item
+  A silent beat is a number with no text: \texttt{{[}2.0{]}} on its own. Silent beats are sections
+  too, so a long hold gets the same countdown; inline comments do not.
+\item
+  Old \texttt{{[}mm:ss{]}} anchors are rejected. A paragraph like \texttt{{[}Pause\ for\ 10\ seconds.{]}} is an
+  untimed comment and is rejected too; write \texttt{{[}10.0{]}\ {[}Pause\ for\ 10\ seconds.{]}} or
+  \texttt{{[}10.0{]}} alone.
+\item
+  \texttt{**bold**} and \texttt{*italic*} still work in the displayed text. The timing prefixes are
+  separate from that markup.
+\end{itemize}
+
+\subsection{Timing and scrolling}\label{timing-and-scrolling}
+
+The total is simply \texttt{Σ\ token\ seconds}. Nothing is rescaled, stretched or fitted to a
+preset. The badge shows the sum, and the countdown counts down from it.
+
+Timing is applied at \textbf{word boundaries}. Several words can share one visual line; the
+line holds its position for the sum of those words, so a long \texttt{Ahhhhh} gets exactly the
+time the author gave it.
+
+Audit a script before a take:
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\ExtensionTok{python3}\NormalTok{ teleprompter.py }\AttributeTok{{-}{-}print{-}timing}                 \CommentTok{\# per{-}paragraph starts + total}
+\ExtensionTok{python3}\NormalTok{ teleprompter.py }\AttributeTok{{-}{-}print{-}timing} \AttributeTok{{-}{-}words}         \CommentTok{\# every word and its time}
+\ExtensionTok{python3}\NormalTok{ teleprompter.py }\AttributeTok{{-}{-}print{-}timing}\NormalTok{ other.txt}
+\end{Highlighting}
+\end{Shaded}
+
+If any displayed word or comment is missing a positive \texttt{{[}seconds{]}} prefix, the command
+prints the offending source line and exits non-zero. The app will not open that score.
+
+\subsection{Where to look: the reading line}\label{where-to-look-the-reading-line}
+
+The script sits in a column centred horizontally, at most two thirds of the screen wide.
+Centring keeps the words you are reading near the middle of the screen --- where the camera
+is in both setups --- and the limited width keeps lines a comfortable length instead of
+running from edge to edge across a TV. Each line is centred inside the column too, so
+paragraphs sit symmetrically around the middle of the screen. Press \textbf{A} for a flush
+left edge instead --- some readers find it easier to re-anchor on the same spot at the
+start of every line.
+
+Two amber bars sit level with each other at the left and right edges of the screen. They
+live in the side margins, clear of the text column, and they mark the \textbf{reading line}:
+the height your eyes should rest at --- which is where the camera lens should be too. The
+script is padded around it: the first line starts on the line, and the words you speak
+cross it exactly in step with their author-given times, the last line arriving on it as
+the total expires.
+
+\begin{itemize}
+\tightlist
+\item
+  \textbf{C} cycles between the common positions: 15 \%, 25 \%, 35 \% and 50 \% from the top.
+\item
+  \textbf{↑ / ↓} fine-tune it by 2 \% at a time (5 \% -- 60 \%).
+\item
+  Start at a position straight away with \texttt{-\/-line}: use roughly \textbf{15--25 \%} when the
+  camera sits above the screen, and \textbf{50 \%} when it is behind the screen\textquotesingle s centre.
+\end{itemize}
+
+The \texttt{─\ 25\%} badge in the toolbar shows the current position and is clickable. The total
+badge next to it is read-only.
+
+\subsection{Word-by-word karaoke and mood}\label{word-by-word-karaoke-and-mood}
+
+Spoken text starts as readable grey. As each word becomes due, it fills from left to
+right over exactly its authored duration, ending at full brightness. Finished words stay
+lit; words still ahead stay grey. It is the same idea as a lyrics view: grey first, then
+the current word fills in, then the next one.
+
+\textbf{Bracketed comments are deliberately not lyrics.} They are always amber and italic,
+so they never look like something to say. An inline comment gets a quiet amber chip
+behind it; a comment on its own paragraph becomes a smaller monospace callout with an
+amber rule down its left side. A comment brightens evenly across its own beat instead of
+filling word by word. Press \textbf{K} to turn the spoken-word karaoke off and show the whole
+script at full brightness; comments remain annotations. Press \textbf{M} to turn the mood
+tint off: spoken words still fill, but finish white; comments stay amber.
+
+A \textbf{mood tag} at the start of a word tints it from there on:
+
+{\def\LTcaptype{none} % do not increment counter
+\begin{longtable}[]{@{}lll@{}}
+\toprule\noalign{}
+tag & reads as & tint \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+\texttt{\{somber\}} & heavy, restrained & slate blue \\
+\texttt{\{quiet\}} & low, reflective & cool grey \\
+\texttt{\{plain\}} & neutral (default) & white \\
+\texttt{\{warm\}} & friendly, animated & ivory \\
+\texttt{\{bright\}} & playful, energetic & pale gold \\
+\end{longtable}
+}
+
+The tint is deliberately near-grayscale: hue carries the mood, brightness carries the
+karaoke progress. A custom \texttt{\{\#rrggbb\}} tag gives you any colour you want.
+
+\texttt{\{warm:\ Opening\}} also starts a \textbf{theme}. The small chip next to the state then reads
+\texttt{warm\ ·\ Opening\ ·\ 0:18} --- the mood, the theme, and the time left in it. Moods and themes
+can change between words.
+
+Unknown tags such as \texttt{\{happy\}} are shown literally and reported in the toolbar, so they
+never silently change what you read.
+
+\subsection{Recordings}\label{recordings}
+
+Press \textbf{R} to start and stop. Files land in \texttt{recordings/} as \texttt{YYYY-MM-DD\_HHMMSS.mp4}
+(H.264 video + AAC audio, 720p30 by default), ready to upload or edit. The camera is
+only active while recording.
+
+Stopping a take takes a moment: ffmpeg has to flush the file and move its index to the
+front for instant playback. The button says \emph{Finalizing\ldots{}} until that is done, and only
+then does it become the Record button again --- you cannot start the next take into a
+still-open file, and the saved-file message tells you the name and size when it is
+safely on disk.
+
+Run \texttt{python3\ teleprompter.py\ -\/-check} first if you want to be sure the camera and the
+microphone are free before you sit down to read.
+
+\subsection{Tests}\label{tests}
+
+The parsing and scroll math is unit-tested with the standard library only:
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\ExtensionTok{python3} \AttributeTok{{-}m}\NormalTok{ unittest discover }\AttributeTok{{-}s}\NormalTok{ tests }\AttributeTok{{-}v}
+\end{Highlighting}
+\end{Shaded}
+
+It needs no display and no camera --- it covers strict word/comment timing, comments and
+silent beats, mood tags, UTF-8 byte offsets, the karaoke fill math, markup, argument
+validation, the recent-script cache and the weight ↔ pixel timelines.
+
+\subsection{Troubleshooting}\label{troubleshooting}
+
+\begin{itemize}
+\tightlist
+\item
+  \textbf{The total is larger than expected} --- check \texttt{-\/-print-timing\ -\/-words}; every comment
+  and silent beat also counts. Shorten their times if the total matters.
+\item
+  \textbf{A comment is rejected for missing timing} --- comments are displayed, so they need
+  their own positive prefix: \texttt{{[}1.0{]}\ {[}smile{]}}, never bare \texttt{{[}smile{]}}.
+\item
+  \textbf{A \texttt{{[}Pause\ for\ 10\ seconds.{]}} is rejected} --- old directions are untimed comments now.
+  Use \texttt{{[}10.0{]}\ {[}Pause\ for\ 10\ seconds.{]}} or \texttt{{[}10.0{]}} alone.
+\item
+  \textbf{A script refuses to open} --- run \texttt{-\/-print-timing} on it; the error names the source
+  line with the missing or zero \texttt{{[}seconds{]}} prefix.
+\item
+  \textbf{A \texttt{\{tag\}} is read aloud} --- it is not one of the five moods and is not a \texttt{\#rrggbb}
+  colour, or it is not at the start of a word. Unknown tags are shown literally and
+  reported in the toolbar.
+\item
+  \textbf{Wrong microphone} --- list sources with \texttt{pactl\ list\ short\ sources}, then run
+  \texttt{python3\ teleprompter.py\ -\/-audio\ \textless{}source-name\textgreater{}}.
+\item
+  \textbf{List cameras} --- \texttt{v4l2-ctl\ -\/-list-devices}.
+\item
+  \textbf{A script vanished from the recent list} --- files that no longer exist are pruned.
+  Open it again from the picker, or press \textbf{Ctrl+R} on the library to refresh.
+\item
+  \textbf{Reset the recent list} --- delete \texttt{\textasciitilde{}/.local/state/teleprompter/recents.json} (or
+  \texttt{\$XDG\_STATE\_HOME/teleprompter/recents.json}).
+\item
+  \textbf{The test script cannot be found in a source checkout} --- keep
+  \texttt{samples/test-script.txt} beside \texttt{teleprompter.py}; the \texttt{.pyz} build embeds it.
+\item
+  \textbf{Window too small / text too big} --- the font size is based on the largest monitor\textquotesingle s
+  height and is set at startup.
+\item
+  \textbf{\texttt{Gdk-WARNING\ ...\ org.freedesktop.portal.Inhibit} when launched from a terminal} ---
+  should not appear: the app disables GDK\textquotesingle s portal lookups (\texttt{GDK\_DEBUG=no-portals})
+  because on Wayland it inhibits idle through the compositor\textquotesingle s native protocol. If
+  another GTK app prints it, it is harmless; GTK just cannot find the portal interface.
+\end{itemize}
+
+\subsection{Repository layout}\label{repository-layout}
+
+\begin{verbatim}
+teleprompter.py     the whole app (single file, by design)
+script.txt          your working score
+samples/            scores shipped with the app (embedded in the .pyz)
+skills.md           score-writing guide for authors and models
+tests/              stdlib unittest suite, no display needed
+tools/build_pyz.py  builds the single-file archive
+docs/               requirements and roadmap
+recordings/         output mp4s, created on demand
+\end{verbatim}
+
+The build tool always writes \texttt{teleprompter.pyz} to the repository root. Your own
+scripts and takes are never placed inside the archive.
+
+\end{document}

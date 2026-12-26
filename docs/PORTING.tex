@@ -1,0 +1,237 @@
+% Options for packages loaded elsewhere
+\PassOptionsToPackage{unicode}{hyperref}
+\PassOptionsToPackage{hyphens}{url}
+\documentclass[
+]{article}
+\usepackage{xcolor}
+\usepackage{amsmath,amssymb}
+\setcounter{secnumdepth}{-\maxdimen} % remove section numbering
+\usepackage{iftex}
+\ifPDFTeX
+  \usepackage[T1]{fontenc}
+  \usepackage[utf8]{inputenc}
+  \usepackage{textcomp} % provide euro and other symbols
+\else % if luatex or xetex
+  \usepackage{unicode-math} % this also loads fontspec
+  \defaultfontfeatures{Scale=MatchLowercase}
+  \defaultfontfeatures[\rmfamily]{Ligatures=TeX,Scale=1}
+\fi
+\usepackage{lmodern}
+\ifPDFTeX\else
+  % xetex/luatex font selection
+\fi
+% Use upquote if available, for straight quotes in verbatim environments
+\IfFileExists{upquote.sty}{\usepackage{upquote}}{}
+\IfFileExists{microtype.sty}{% use microtype if available
+  \usepackage[]{microtype}
+  \UseMicrotypeSet[protrusion]{basicmath} % disable protrusion for tt fonts
+}{}
+\makeatletter
+\@ifundefined{KOMAClassName}{% if non-KOMA class
+  \IfFileExists{parskip.sty}{%
+    \usepackage{parskip}
+  }{% else
+    \setlength{\parindent}{0pt}
+    \setlength{\parskip}{6pt plus 2pt minus 1pt}}
+}{% if KOMA class
+  \KOMAoptions{parskip=half}}
+\makeatother
+\usepackage{longtable,booktabs,array}
+\usepackage{caption}
+\captionsetup[table]{skip=6pt}
+\newcounter{none} % for unnumbered tables
+\usepackage{calc} % for calculating minipage widths
+% Correct order of tables after \paragraph or \subparagraph
+\usepackage{etoolbox}
+\makeatletter
+\patchcmd\longtable{\par}{\if@noskipsec\mbox{}\fi\par}{}{}
+\makeatother
+% Allow footnotes in longtable head/foot
+\IfFileExists{footnotehyper.sty}{\usepackage{footnotehyper}}{\usepackage{footnote}}
+\makesavenoteenv{longtable}
+\setlength{\emergencystretch}{3em} % prevent overfull lines
+\providecommand{\tightlist}{%
+  \setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
+\usepackage{bookmark}
+\IfFileExists{xurl.sty}{\usepackage{xurl}}{} % add URL line breaks if available
+\urlstyle{same}
+% fallback for those not using the hyperref driver hyperxmp:
+\makeatletter
+\@ifundefined{xmpquote}{\newcommand{\xmpquote}[1]{#1}}{}
+\makeatother
+\hypersetup{
+  hidelinks,
+  pdfcreator={LaTeX via pandoc}}
+
+\author{}
+\date{}
+
+\begin{document}
+
+\section{Porting notes --- Python/GTK4 → C++17/Vulkan}\label{porting-notes--pythongtk4--c17vulkan}
+
+The original app is \texttt{prototype/teleprompter.py} (2,931 lines, GTK4 +
+PyGObject). This port keeps its \textbf{behaviour and data model} and replaces the
+rendering/input stack.
+
+\subsection{Module map}\label{module-map}
+
+{\def\LTcaptype{none} % do not increment counter
+\begin{longtable}[]{@{}ll@{}}
+\toprule\noalign{}
+Python & C++ \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+\texttt{paragraph\_plan}, \texttt{\_parse\_tokens}, \texttt{\_finish\_paragraph} & \texttt{core/src/script.cc} \\
+\texttt{Timeline}, \texttt{rebuild\_entries}, \texttt{pos\_from\_weight} & \texttt{core/include/teleprompter/script.hh} \\
+\texttt{mood\_colour}, \texttt{comment\_colour}, \texttt{word\_fill}, \texttt{character\_fill}, \texttt{format\_time}, \texttt{format\_age} & \texttt{core/src/script.cc} \\
+\texttt{load\_recents}, \texttt{save\_recents}, \texttt{remember\_recent} & \texttt{core/src/recents.cc} \\
+\texttt{Recorder}, \texttt{build\_ffmpeg\_cmd}, \texttt{check\_devices}, \texttt{pick\_error\_line} & \texttt{core/src/recorder.cc} \\
+\texttt{section\_state}, \texttt{section\_title} & \texttt{core/src/script.cc} \\
+Pango label wrapping/measurement & \texttt{gui/src/layout.cc} \\
+Pango per-character \texttt{attr\_foreground} & \texttt{gui/src/text.cc} (\texttt{TextPainter}) \\
+GTK HUD, cards, section card, help, library & \texttt{gui/src/app.cc} immediate-mode draw \\
+GTK \texttt{ScrolledWindow} + adjustment & \texttt{Timeline} + \texttt{scroll\_} + \texttt{draw\_script} \\
+GTK FileDialog & built-in picker in \texttt{gui/src/app.cc} \\
+font selection & \texttt{gui/src/fonts.\{hh,cc\}} + \texttt{TextPainter::reload()} \\
+font preference & \texttt{core/src/settings.cc} (\texttt{settings.json}) \\
+\texttt{Gtk.Application.inhibit} (IDLE) & \texttt{Host::setKeepAwake()} \\
+\texttt{Gtk.ApplicationWindow} fullscreen & \texttt{Host::setFullscreen()} (App\_shell addition) \\
+\end{longtable}
+}
+
+\subsection{Deliberate differences}\label{deliberate-differences}
+
+\begin{itemize}
+\tightlist
+\item
+  \textbf{The file picker is built in.} Wayland clients cannot show a native file
+  dialog without xdg-desktop-portal, and this app has no portal dependency. The
+  picker lists directories and \texttt{.txt} / \texttt{.md} / \texttt{.text} files with the same
+  keyboard spirit (arrows, Enter, Backspace, Esc).
+\item
+  \textbf{Window title is static.} App\_shell\textquotesingle s Wayland host does not currently expose
+  \texttt{setWindowTitle}; the compositor still gets the app id and the title
+  \texttt{Teleprompter}.
+\item
+  \textbf{No GTK icon theme.} Buttons use text/simple shapes rather than symbolic
+  icons. The HUD remains recognisable and the behavior is unchanged.
+\item
+  \textbf{Fonts are explicit presets.} New Computer Modern Sans is the default;
+  OpenDyslexic is a second preset with a 0.70 size factor and New Computer
+  Modern fallbacks for the em dash, ellipsis and arrows it lacks. The selected
+  face applies to every screen, including stage directions and comments.
+  \texttt{T}/the library button/\texttt{-\/-font} choose it, and the choice is remembered.
+\item
+  \textbf{Text quality stays on RasterFont.} It rasterizes the actual Bézier outlines
+  per size (8-bit coverage, subpixel phases), which is the highest-quality path
+  for this fixed-size UI. MTSDF is not used because it would be softer at HUD
+  sizes; the engine still has it for consumers that need continuous scaling.
+\item
+  \textbf{No Pango markup re-parse at draw time.} \texttt{**bold**} / \texttt{*italic*} are turned
+  into per-word style flags while parsing; the plain display text and byte
+  offsets remain the authority.
+\item
+  \textbf{Direction cards are left-aligned inside the card}, centred in the column.
+  The Python label was centred; this is a readability choice for long stage
+  directions and is the only intentional visual difference in the script area.
+\item
+  \textbf{Recording lives beside the executable}, matching the \texttt{.pyz} rule, not
+  beside the Python source tree.
+\item
+  \textbf{Fullscreen follows the compositor\textquotesingle s current output by default.} Pass
+  \texttt{-\/-output\ CONNECTOR} to pin a specific monitor (\texttt{DP-2}, \texttt{HDMI-A-1}, \ldots). A
+  windowed Wayland surface cannot be positioned by the client, so \texttt{-\/-windowed}
+  leaves placement to the compositor.
+\item
+  \textbf{The initial library is fullscreen by default} on the compositor\textquotesingle s current
+  output; \texttt{-\/-output} pins a monitor and \texttt{-\/-windowed} restores a windowed start.
+\item
+  \textbf{Log file} lives at \texttt{\$HOME/.local/state/teleprompter/teleprompter.log}, the
+  same state directory as recents. CLI modes (\texttt{-\/-print-timing}, \texttt{-\/-check},
+  \texttt{-\/-help}) restore the original stdout/stderr so scripts and pipes see output.
+\end{itemize}
+
+\subsection{Invariants carried over}\label{invariants-carried-over}
+
+\begin{itemize}
+\tightlist
+\item
+  \texttt{Σ\ paragraph.seconds\ ==\ timeline.total\_weight\ ==\ duration}.
+\item
+  Every displayed word/comment has a positive time; errors carry source lines.
+\item
+  A line with several words repeats a timeline knot; the line dwells for the
+  sum of those words.
+\item
+  First line centre is at the reading line at weight 0; the last line centre is
+  at the reading line at full weight.
+\item
+  Karaoke fill duration is the authored word duration, not a synthetic band.
+\item
+  Comments use their own amber ramp and never mood colours.
+\item
+  The total badge is read-only; the countdown is derived from the summed total.
+\item
+  The script text is never in the camera recording: ffmpeg reads \texttt{/dev/video0}
+  directly and the Vulkan surface is a different device.
+\end{itemize}
+
+\subsection{Framework changes}\label{framework-changes}
+
+Small framework additions were needed and are committed to the library mains:
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\tightlist
+\item
+  \texttt{Host::setFullscreen(bool)} and its Wayland implementation, so the library
+  can start windowed and the prompter can go fullscreen without destroying the
+  surface/Renderer.
+\item
+  \texttt{WindowOptions::output}, so a fullscreen request can name the Wayland
+  connector instead of letting the compositor choose.
+\item
+  \texttt{app\_shell\_restore\_console()}, called for CLI modes after the bootstrap has
+  redirected stdout/stderr to the log file. \texttt{-\/-print-timing} and \texttt{-\/-check} work
+  from a pipe or CI.
+\item
+  An optional extra fd in \texttt{WaylandDisplay::dispatch()}, polled with the display
+  so the 16 ms scroll timer is not paced by the 250 ms idle timeout.
+\end{enumerate}
+
+The submodule pins record the exact commits this build uses; there is no patch
+step.
+
+\subsection{Verification performed}\label{verification-performed}
+
+\begin{itemize}
+\tightlist
+\item
+  \texttt{teleprompter\_core\_tests}: strict timing errors/source lines, UTF-8
+  character and byte offsets, comments/silent beats, sections, mood persistence,
+  markup, formatting, timeline knots, recents round-trip, sample total \texttt{0:23}.
+\item
+  \texttt{-\/-print-timing} on the sample: 8 paragraphs, 64 words, 2 comments, 22.5 s.
+\item
+  Vulkan capture at 1180×760 and fullscreen 1920×1080: library, prompter,
+  stable README screenshot, section card at 8 s, end state at 22.5 s, inline
+  comment chip, bold/italic, key-map and picker cards.
+\item
+  Both font presets captured on DP-2 (1080×1920): New Computer Modern and
+  OpenDyslexic, including em dash / ellipsis / arrow fallback, the font menu,
+  inline comment chip and a saved \texttt{settings.json} selection.
+\item
+  \texttt{-\/-check}: camera \texttt{/dev/video0} + microphone \texttt{default} OK.
+\item
+  \texttt{-\/-record-test\ 3}: produced a 1280×720 H.264/AAC MP4, \texttt{ffprobe} verified the
+  video stream at 30/1 and an AAC 48 kHz stereo stream. Audio startup latency on
+  the first second is a PipeWire source property, not a transcriber bug.
+\item
+  Python prototype: 73 unit tests pass; its \texttt{.pyz} still builds and prints the
+  same \texttt{0:23} total.
+\end{itemize}
+
+\end{document}
