@@ -1,0 +1,43 @@
+\documentclass[10pt,a4paper]{article}
+\usepackage[T1]{fontenc}\usepackage[utf8]{inputenc}\usepackage[margin=1.8cm]{geometry}\usepackage{fvextra}
+\title{Teleprompter: report of the split into src\_, doc\_ and test\_}\date{2026-12-25}
+\begin{document}\maketitle
+Historical record, in Spanish, as written that day: what was compared before and after, what passed, what was
+\textbf{not} tested and what was left to decide. Names and paths are those of that date and may have changed since.
+Lines about credentials and personal data were left out.
+\begin{Verbatim}[breaklines,breakanywhere,fontsize=\footnotesize]
+PRUEBA Teleprompter (prefijo TELEPROMPTER) - original: ~/code/minervarr/teleprompter (Python/GTK4, remoto codeberg minervarr/teleprompter)
+==============================================================
+src_Teleprompter  (5 ficheros: teleprompter.py, samples/test-script.txt, tools/build_pyz.py, packaging/arch/PKGBUILD, .gitignore)
+doc_Teleprompter  (17: README.md, skills.md, docs/ROADMAP.md, docs/requirements.md, docs/manual (9, LaTeX), AGENTS.md con cabecera de mapeo, CLAUDE.md -> enlace a AGENTS.md, .gitignore)
+test_Teleprompter (6: CMakeLists.txt, .gitignore, tests/test_teleprompter.py, tests/smoke.py, tests/compile_check.py, data/script.txt)
+Original: 22 ficheros rastreados; el binario git_wrapper NO se reparte (21 clasificados). Excluidos .venv/caches/__pycache__/teleprompter.pyz (no rastreados). Proyecto distinto de TeleprompterVk (no tocado).
+
+2. DECISIONES A CONFIRMAR
+- LICENSE: el original NO tiene LICENSE (PKGBUILD cabecera SPDX AGPL-3.0-or-later pero license=('custom')); no se invento.
+- samples/test-script.txt -> src_ (el programa lo lee en ejecucion y build_pyz.py lo embebe en el .pyz). tools/build_pyz.py -> src_ (el PKGBUILD lo usa para empaquetar).
+- script.txt (guion antiguo sin tiempos, rechazado por la app) -> test_/data/ como dato de prueba. skills.md -> doc_ (documentacion de autoria).
+- tests/test_teleprompter.py: UNICO cambio de contenido: la linea sys.path.insert ahora usa TELEPROMPTER_SRC_DIR (o ../../src_Teleprompter por defecto) en vez del directorio padre.
+- PKGBUILD usa "$startdir/../.." y tools/build_pyz.py: siguen validos dentro de src_ (mismas rutas relativas).
+- README/AGENTS hablan de un repo unico y de "python3 -m unittest discover -s tests"; solo la cabecera de AGENTS.md mapea las rutas.
+
+3. TABLA DE PRUEBAS
+LINEA BASE (copia en _scratch/orig_Teleprompter, python 3.14): el original SI tiene tests: python -B -m unittest discover -s tests -> Ran 73 tests, OK (3 corridas, sin intermitentes). py_compile teleprompter.py OK. --help rc 0. --print-timing samples/test-script.txt: total 0:23, rc 0. --print-timing script.txt: "timing is incomplete" (esperado). Nota: el original no tiene --version.
+REPARTO (cmake -S test_Teleprompter -B ... ; ctest): 3/3 Passed
+  teleprompter_compile   Passed (py_compile en memoria, no escribe en src_)   [original: py_compile; nombre nuevo]
+  teleprompter_unittest  Passed (Ran 73 tests, OK)                            [= los 73 del original]
+  teleprompter_smoke     Passed (--help, --print-timing de la muestra, rechazo del guion sin tiempos) [NUEVO, declarado]
+Sin diferencias en los 73. FATAL_ERROR claro si falta src_ (probado con -DTELEPROMPTER_SRC_DIR=/nonexistent). Variable TELEPROMPTER_DOC_DIR solo avisa (ningun test la necesita).
+Manual LaTeX (latexmk -lualatex en copia privada): original rc 0, 14 paginas; doc_ rc 0, 14 paginas. Sin diferencias.
+
+4. NO COMPROBADO
+- La interfaz GTK4 en pantalla (ventana, camara, microfono, grabacion ffmpeg) NO se ejecuto ni se probo; los tests cubren solo la logica pura. --check no se uso (toca camara/microfono).
+- No se construyo el .pyz ni el paquete con makepkg.
+
+5. CAMBIOS EN EL ORIGINAL Y CONSUMIDORES
+- El original deberia retirar los ficheros movidos; los comandos de README/AGENTS ("unittest discover -s tests") deben leerse desde test_. Sin consumidores conocidos.
+
+6. NO CLASIFICADO: nada. Scratch: ~/pkg_t30/split/_scratch/{orig_Teleprompter,b_t_Teleprompter*,doc_run_Teleprompter}.
+
+\end{Verbatim}
+\end{document}

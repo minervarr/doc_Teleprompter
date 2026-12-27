@@ -1,0 +1,47 @@
+\documentclass[10pt,a4paper]{article}
+\usepackage[T1]{fontenc}\usepackage[utf8]{inputenc}\usepackage[margin=1.8cm]{geometry}\usepackage{fvextra}
+\title{Teleprompter: report of the split into src\_, doc\_ and test\_}\date{2026-12-25}
+\begin{document}\maketitle
+Historical record, in Spanish, as written that day: what was compared before and after, what passed, what was
+\textbf{not} tested and what was left to decide. Names and paths are those of that date and may have changed since.
+Lines about credentials and personal data were left out.
+\begin{Verbatim}[breaklines,breakanywhere,fontsize=\footnotesize]
+PRUEBA DE DIVISION Teleprompter_Vk -> src_TeleprompterVk / doc_TeleprompterVk / test_TeleprompterVk   (2026-12-25)
+Origen: ~/code/minervarr/Teleprompter_Vk (HEAD 3a3b11c, 84 ficheros versionados), copiado sin build/.git a _scratch/orig_TeleprompterVk. Original no tocado.
+Destino: ~/pkg_t30/split/minervarr/{src,doc,test}_TeleprompterVk, git init -b main, 1 commit "initial import" cada uno (git_wrapper), sin remoto ni push.
+
+0. CARPETA ~/code/minervarr/teleprompter (NO dividida)
+Es el proyecto ANTIGUO en Python/GTK4 (teleprompter.py 114 KB, .pyz, tests, tools, manual APA, PKGBUILD). Tiene codigo propio y repo git con remoto origin https://codeberg.org/minervarr/teleprompter (HEAD 7504fbd). Teleprompter_Vk (remoto https://github.com/minervarr/Tetaprompter.git) conserva una copia de referencia en prototype/ (por eso prototype/ aparece aqui). Pendiente de su propia division.
+
+1. ARBOL Y CONTEOS (ficheros versionados)
+src_TeleprompterVk (54): CMakeLists.txt manifest.json LICENSE .gitignore core/ gui/ assets/fonts/{mono,ui,openDix}(+OFL.txt) samples/ packaging/arch/PKGBUILD scripts/{build.sh,run.sh,build_pyz.py,src/teleprompter_build/*} prototype/{teleprompter.py,tools/build_pyz.py,samples/}
+doc_TeleprompterVk (18): README.md AGENTS.md (ambos con cabecera mapa de rutas) docs/{PORTING.md,ROADMAP.md,screenshot*.png,manual/*.tex,refs.bib,latexmkrc} assets/fonts/README.md prototype/{README.md,skills.md,docs/*}
+test_TeleprompterVk (12): CMakeLists.txt (raiz, nuevo) .gitignore (nuevo) cmake/TestHelpers.cmake tests/{CMakeLists.txt,core_tests.cc} scripts/{verify.sh,test_builder.sh,tests/*.py} prototype/{tests/test_teleprompter.py,script.txt}
+Cuentas: 84 versionados = 81 repartidos (53+18+10) + git_wrapper (binario, NO incluido) + .gitmodules (vacio, descartado) + .gitignore (reescrito). Nuevos: CMake raiz de test, 2 .gitignore, cabeceras.
+
+2. MOTORES / SUBMODULOS (decision)
+El original NO tenia submodulos (.gitmodules vacio): ya usaba variables con checkouts compartidos hermanos. Se mantiene: VK_CANVAS_DIR, FONT_ENGINE_DIR, VKC_DIR con defecto ../src_VkCanvasLbLaw, ../src_VulkanFontEngine, ../src_VkCompute (override intacto). No hay gitlinks. No usa archive_engine/audio_engine ni tools/min_text_size. LICENSE: el original SI tiene (AGPL, copiada). Los motores existen en GitHub (git ls-remote HEAD: VkCanvasLbLaw d90c43f, VulkanFontEngine 2e2cc1b, VkCompute 0bb3ecd = HEAD local de cada src_X).
+
+3. EDICIONES EN src
+prototype/teleprompter.py y tools/build_pyz.py (+samples, que el .pyz empaqueta) quedan en src_ por ser codigo/recurso del prototipo Python; a confirmar.
+test_: cache TPVK_SRC_DIR (../src_TeleprompterVk, FATAL_ERROR claro, probado con /nonexistent), TPVK_DOC_DIR (informativa). Edicion en test_teleprompter.py (sys.path -> ../src_TeleprompterVk/prototype, override TP_SRC_DIR), verify.sh y test_builder.sh (rutas al hermano src_).
+
+4. CTEST (Debug, Ninja; 3 corridas cada uno, ninguna intermitente)
+Linea base (original, motores originales via -D): 17 tests, 100% passed, 10 Skipped (todos vfe_*: faltan fuentes de prueba), 7 Passed:
+  vfe_area_union_test, vfe_wide_math_test, vfe_cell_key_test, vfe_shelf_packer_test, vfe_outline_synth_test, vfe_fuzz_test, teleprompter_core_tests
+  (skipped: vfe_gpos_kern, glyph_raster, area_raster, raster_font, outline_cache, sfnt, outline_compare, face_compare, var_compare, shaper)
+  Los 16 vfe_* NO son del programa: los registra el CMake del motor vulkan_font_engine al incluirlo. Tests python (no estaban en ctest; verify.sh): builder 20 OK, prototype 73 OK.
+Reparto (test_TeleprompterVk): 3 tests, 3/3 Passed x3: teleprompter_core_tests (mismo nombre, Passed), builder_py_tests (NUEVO nombre, 20 OK), prototype_py_tests (NUEVO nombre, 73 OK).
+DIFERENCIAS REPORTADAS: (a) los 16 vfe_* ya no aparecen: src_VulkanFontEngine no los registra (viven en test_VulkanFontEngine); no se pierden, cambian de repo. (b) builder_py_tests y prototype_py_tests son nombres anadidos para no perder los tests python que antes solo corria verify.sh. Mismo resultado en lo que es del programa.
+Extra: build standalone de src_ (Release, GUI) compila y genera gui/teleprompter + assets/fonts/samples. --print-timing de samples/test-script.txt: total 0:23 en la linea base.
+
+5. DOCS: docs/manual (apa7x, latexmk -lualatex) compila rc 0 y produce main.pdf en copia privada tanto del original como de doc_ (misma salida; latexmkrc apunta a un TEXINPUTS absoluto, ver 6).
+
+7. NO COMPROBADO
+Ejecucion real de la GUI Vulkan/Wayland y captura (verify.sh seccion "Vulkan capture" no se ejecuto), otras GPU, Android/Windows (la app es Linux/Wayland), PKGBUILD/makepkg, reconstruccion desde GitHub (los motores se resolvieron como hermanos locales), verify.sh adaptado no ejecutado entero (solo sus partes via ctest). cli.py de scripts sigue imprimiendo la pista "ctest --test-dir build" (ahora los tests se corren desde test_).
+
+8. CAMBIOS EN ORIGINAL/CONSUMIDORES
+Original: sustituir por src_TeleprompterVk (+ motores hermanos), retirar tests/ y cmake/TestHelpers.cmake, no versionar git_wrapper. Quien construya con los checkouts Vk_Canvas_Lb_LAW/vulkan_font_engine/vk_compute debe pasar -D... o renombrar. builder (scripts/build.sh build) sigue construyendo en src_/build sin tests: para tests usar test_. Decisiones a confirmar: prototype/ en src_ (y prototype/script.txt en test_); nuevos tests python en ctest; el repositorio antiguo teleprompter (Python/GTK) por dividir.
+
+\end{Verbatim}
+\end{document}
